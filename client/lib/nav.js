@@ -1,6 +1,7 @@
 /** Central navigation config shared by the sidebar, topbar, and landing CTAs. */
 export const appNav = [
   { href: "/dashboard", key: "nav.dashboard" },
+  { href: "/marketplace", key: "nav.marketplace" },
   { href: "/my-farm", key: "nav.myFarm" },
   { href: "/market", key: "publicHeader.market" },
   { href: "/marketplace/my-listings", key: "nav.marketplaceListings", roles: ["farmer"] },
@@ -19,7 +20,7 @@ export const appNav = [
 
 /** Sidebar groups keep the existing route list and role rules as the source of truth. */
 export const appNavGroups = [
-  { key: "Work", keyBn: "কাজ", hrefs: ["/dashboard", "/my-farm", "/assistant", "/market", "/marketplace/my-listings", "/settings#sms-alerts-heading", "/my-farm/reviews", "/officer/reviews", "/admin/marketplace"] },
+  { key: "Work", keyBn: "কাজ", hrefs: ["/dashboard", "/marketplace", "/my-farm", "/assistant", "/market", "/marketplace/my-listings", "/settings#sms-alerts-heading", "/my-farm/reviews", "/officer/reviews", "/admin/marketplace"] },
   { key: "Plan", keyBn: "পরিকল্পনা", hrefs: ["/crop-calendar", "/rotation-planner", "/handoff"] },
   { key: "Field", keyBn: "মাঠ", hrefs: ["/climate", "/map"] },
   { key: "Data & evidence", keyBn: "তথ্য ও প্রমাণ", hrefs: ["/data-sources"] },

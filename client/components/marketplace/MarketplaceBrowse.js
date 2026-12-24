@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -90,6 +90,18 @@ const copy = {
     ordersTitle: "Your buy requests",
     ordersEmpty: "You have not sent any buy requests yet.",
     noContact: "Contact not available",
+    inStock: "Available",
+    showing: "Showing",
+    itemsLabel: "listings on this page",
+    categoryAll: "All crops",
+    categoryGrain: "Grains & Rice",
+    categoryVegetable: "Vegetables",
+    categoryOther: "Other produce",
+    sortLabel: "Sort",
+    sortNewest: "Newest first",
+    sortPriceAsc: "Price: Low to high",
+    sortPriceDesc: "Price: High to low",
+    categoryEmpty: "No listings in this category on the current page. Switch to All crops or search across all pages.",
   },
   bn: {
     eyebrow: "কৃষক মার্কেটপ্লেস",
@@ -153,6 +165,18 @@ const copy = {
     ordersTitle: "আপনার কেনার অনুরোধ",
     ordersEmpty: "আপনি এখনো কোনো কেনার অনুরোধ পাঠাননি।",
     noContact: "যোগাযোগের তথ্য পাওয়া যায়নি",
+    inStock: "পাওয়া যাচ্ছে",
+    showing: "দেখানো হচ্ছে",
+    itemsLabel: "টি পণ্য এই পৃষ্ঠায়",
+    categoryAll: "সব ফসল",
+    categoryGrain: "চাল ও শস্য",
+    categoryVegetable: "শাকসবজি",
+    categoryOther: "অন্যান্য ফসল",
+    sortLabel: "সাজান",
+    sortNewest: "নতুন আগে",
+    sortPriceAsc: "দাম: কম থেকে বেশি",
+    sortPriceDesc: "দাম: বেশি থেকে কম",
+    categoryEmpty: "এই পৃষ্ঠায় এই ক্যাটাগরির কোনো পণ্য নেই। সব ফসল দেখুন বা সার্চ করুন।",
   },
 };
 
@@ -164,12 +188,23 @@ function formatPrice(value, locale) {
   return new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD", { maximumFractionDigits: 2 }).format(Number(value));
 }
 
-function artworkFor(productName = "") {
+function categoryFor(productName = "") {
   const name = productName.toLocaleLowerCase();
-  if (/rice|dhan|grain|wheat|চাল|ধান|গম/.test(name)) {
+  if (/rice|dhan|grain|wheat|maize|corn|চাল|ধান|গম|ভুট্টা/.test(name)) {
+    return "grain";
+  }
+  if (/potato|tomato|eggplant|chilli|chili|onion|cucumber|pumpkin|okra|mango|banana|আলু|টমেটো|বেগুন|মরিচ|পেঁয়াজ|শসা|কুমড়া|আম|কলা/.test(name)) {
+    return "vegetable";
+  }
+  return "other";
+}
+
+function artworkFor(productName = "") {
+  const category = categoryFor(productName);
+  if (category === "grain") {
     return { Icon: Wheat, style: "from-[#f3ead2] via-[#eee3c4] to-[#e4d4ad]", ink: "text-[#9a7028]" };
   }
-  if (/potato|tomato|eggplant|chilli|chili|onion|cucumber|pumpkin|okra|আলু|টমেটো|বেগুন|মরিচ|পেঁয়াজ|শসা|কুমড়া/.test(name)) {
+  if (category === "vegetable") {
     return { Icon: Carrot, style: "from-[#e7f0df] via-[#dcebd8] to-[#cfe4d1]", ink: "text-[#398052]" };
   }
   return { Icon: Sprout, style: "from-[#e8eee1] via-[#dce8d9] to-[#c9dfd1]", ink: "text-[#398052]" };
@@ -180,7 +215,7 @@ function ProductCard({ product, text, locale, onBuy }) {
   const art = artworkFor(product.productName);
   return <article data-bondhu-no-fly className="group flex min-w-0 flex-col overflow-hidden rounded-[1.4rem] border border-[#e4e1d5] bg-white shadow-[0_5px_18px_rgba(31,59,42,.045)] transition duration-200 hover:-translate-y-1 hover:border-[#bdd2be] hover:shadow-[0_18px_36px_rgba(31,59,42,.11)]">
     <div className={`relative isolate grid h-44 place-items-center overflow-hidden ${product.productImageDataUrl ? "bg-[#edf2e8]" : `bg-gradient-to-br ${art.style}`}`}>
-      {product.productImageDataUrl ? <Image src={product.productImageDataUrl} alt={product.productName || text.productFallback} fill unoptimized sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" /> : <>
+      {product.productImageDataUrl ? <Image src={product.productImageDataUrl} alt={product.productName || text.productFallback} fill unoptimized sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" /> : <>
         <div aria-hidden="true" className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(51,86,54,.19) 1px, transparent 0)", backgroundSize: "19px 19px" }} />
         <div aria-hidden="true" className="absolute -right-5 -top-10 h-36 w-36 rounded-full border border-white/60" />
         <div aria-hidden="true" className="absolute -bottom-20 -left-8 h-40 w-40 rounded-full border border-white/55" />
@@ -189,7 +224,7 @@ function ProductCard({ product, text, locale, onBuy }) {
         </span>
       </>}
       <span className={`absolute bottom-3 left-4 text-[10px] font-bold uppercase tracking-[.14em] ${product.productImageDataUrl ? "rounded-full bg-black/55 px-2.5 py-1 text-white" : "text-[#48624e]/75"}`}>{text.listing}</span>
-      {demo ? <span className="absolute right-3 top-3 rounded-full border border-amber-300/90 bg-[#fff8e5]/95 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-amber-900 shadow-sm">{text.demo}</span> : null}
+      {demo ? <span className="absolute right-3 top-3 rounded-full border border-amber-300/90 bg-[#fff8e5]/95 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-amber-900 shadow-sm">{text.demo}</span> : <span className="absolute right-3 top-3 rounded-full border border-[#c7decb] bg-white/95 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-[#1f6e44] shadow-sm">{text.inStock}</span>}
     </div>
 
     <div className="flex flex-1 flex-col p-4 sm:p-5">
@@ -239,9 +274,36 @@ export default function MarketplaceBrowse() {
   const [page, setPage] = useState(1);
   const [draft, setDraft] = useState({ q: "", district: "" });
   const [appliedFilters, setAppliedFilters] = useState({ q: "", district: "" });
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("newest");
   const [validationError, setValidationError] = useState("");
   const [retryKey, setRetryKey] = useState(0);
   const [state, setState] = useState({ status: "loading", products: [], pagination: null });
+
+  useEffect(() => {
+    const rawQ = typeof window !== "undefined" ? (new URLSearchParams(window.location.search).get("q") || "").trim().slice(0, 100) : "";
+    if (!rawQ) return;
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      setDraft((current) => (current.q === rawQ ? current : { ...current, q: rawQ }));
+      setAppliedFilters((current) => (current.q === rawQ ? current : { ...current, q: rawQ }));
+    });
+    return () => { active = false; };
+  }, []);
+
+  const visibleProducts = useMemo(() => {
+    const filtered = categoryFilter === "all"
+      ? state.products
+      : state.products.filter((product) => categoryFor(product.productName) === categoryFilter);
+    if (sortBy === "price_asc") {
+      return [...filtered].sort((a, b) => Number(a.askingPricePerUnit || 0) - Number(b.askingPricePerUnit || 0));
+    }
+    if (sortBy === "price_desc") {
+      return [...filtered].sort((a, b) => Number(b.askingPricePerUnit || 0) - Number(a.askingPricePerUnit || 0));
+    }
+    return filtered;
+  }, [state.products, categoryFilter, sortBy]);
 
   useEffect(() => {
     let active = true;
@@ -363,22 +425,24 @@ export default function MarketplaceBrowse() {
         </div>
       </div>
 
-      <header className="relative isolate grid min-w-0 overflow-hidden rounded-[1.75rem] border border-[#d7dfcb] bg-[linear-gradient(118deg,#eaf0e2_0%,#eff1e5_48%,#f4ebd7_100%)] shadow-[0_12px_32px_rgba(46,71,46,.055)]">
+      <header className="relative isolate grid min-w-0 overflow-hidden rounded-[1.5rem] border border-[#d7dfcb] bg-[linear-gradient(118deg,#eaf0e2_0%,#eff1e5_48%,#f4ebd7_100%)] shadow-[0_10px_28px_rgba(46,71,46,.05)]">
         <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-40" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(46,92,58,.16) 1px, transparent 0)", backgroundSize: "23px 23px", maskImage: "linear-gradient(90deg,black,transparent 90%)" }} />
-        <div className="min-w-0 px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-11">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#bdd1b8] bg-white/65 px-3 py-1.5 text-[10px] font-extrabold tracking-[.16em] text-[#46744e] sm:text-xs"><Sprout className="h-4 w-4" aria-hidden="true" />{text.eyebrow}</p>
-          <h1 className="mt-5 max-w-3xl break-words text-[2.2rem] font-black leading-[1.1] tracking-[-.055em] text-[#153b29] sm:text-5xl lg:text-[3.55rem]">{text.title}</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-[#53685a] sm:text-base sm:leading-7">{text.intro}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link href="/marketplace/sell" data-bondhu-no-fly className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#247a4b] px-5 text-sm font-extrabold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#1b633d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174f34]"><Store className="h-4 w-4" aria-hidden="true" />{text.sell}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-            {totalListings !== null ? <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#c8d5bd] bg-white/55 px-3 text-xs font-semibold text-[#53685a]"><Check className="h-4 w-4 text-[#247a4b]" aria-hidden="true" />{totalListings} {text.available}</span> : null}
+        <div className="flex min-w-0 flex-col justify-between gap-4 px-5 py-5 sm:px-7 sm:py-6 lg:flex-row lg:items-center lg:px-8">
+          <div className="min-w-0 max-w-2xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#bdd1b8] bg-white/70 px-3 py-1 text-[10px] font-extrabold tracking-[.16em] text-[#46744e] sm:text-xs"><Sprout className="h-3.5 w-3.5" aria-hidden="true" />{text.eyebrow}</p>
+            <h1 className="mt-3 break-words text-2xl font-black leading-[1.12] tracking-[-.04em] text-[#153b29] sm:text-3xl lg:text-4xl">{text.title}</h1>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-[#53685a]">{text.intro}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
+            {totalListings !== null ? <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#c8d5bd] bg-white/75 px-4 text-xs font-bold text-[#325140]"><Check className="h-4 w-4 text-[#247a4b]" aria-hidden="true" />{totalListings} {text.available}</span> : null}
+            <Link href="/marketplace/sell" data-bondhu-no-fly className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#247a4b] px-5 text-sm font-extrabold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#1b633d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174f34]"><Store className="h-4 w-4" aria-hidden="true" />{text.sell}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
         </div>
       </header>
 
-      <section className="mt-7" aria-labelledby="marketplace-search-title">
+      <section className="mt-5" aria-labelledby="marketplace-search-title">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2 px-1">
-          <div className="max-w-[calc(100%-8rem)] sm:max-w-none"><h2 id="marketplace-search-title" className="text-xl font-extrabold tracking-[-.03em] text-[#183d2b] sm:text-2xl">{text.browseTitle}</h2><p className="mt-1 text-sm leading-5 text-[#68766e]">{text.browseIntro}</p></div>
+          <div className="max-w-[calc(100%-8rem)] sm:max-w-none"><h2 id="marketplace-search-title" className="text-lg font-extrabold tracking-[-.025em] text-[#183d2b] sm:text-xl">{text.browseTitle}</h2><p className="mt-0.5 text-sm leading-5 text-[#68766e]">{text.browseIntro}</p></div>
           <span className="hidden items-center gap-1.5 pb-1 text-xs font-semibold text-[#718077] sm:inline-flex"><SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />{text.browseLabel}</span>
         </div>
         <form data-bondhu-no-fly onSubmit={submitFilters} className="grid min-w-0 gap-3 rounded-[1.4rem] border border-[#e2e4da] bg-white p-3 shadow-[0_9px_25px_rgba(31,59,42,.06)] sm:p-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)_auto] lg:items-end" aria-label={bn ? "পণ্য খুঁজুন ও ফিল্টার করুন" : "Search and filter products"}>
@@ -398,12 +462,38 @@ export default function MarketplaceBrowse() {
         </form>
       </section>
 
-      <section className="mt-6" aria-label={text.browseLabel} aria-live="polite">
-        {state.status === "loading" ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label={text.load}>{Array.from({ length: 6 }, (_, index) => <ProductSkeleton key={index} label={text.load} />)}</div> : null}
+      <div data-bondhu-no-fly className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2e4da] bg-white px-3.5 py-2.5 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={text.categoryAll}>
+          {[
+            { id: "all", label: text.categoryAll },
+            { id: "grain", label: text.categoryGrain },
+            { id: "vegetable", label: text.categoryVegetable },
+            { id: "other", label: text.categoryOther },
+          ].map((tab) => {
+            const activeTab = categoryFilter === tab.id;
+            return <button key={tab.id} type="button" onClick={() => setCategoryFilter(tab.id)} className={`inline-flex min-h-9 items-center rounded-full px-3.5 text-xs font-bold transition ${activeTab ? "bg-[#1f6e44] text-white shadow-sm" : "border border-[#d8dfd3] bg-[#fbfcf9] text-[#355442] hover:bg-[#f0f5ec]"}`}>{tab.label}</button>;
+          })}
+        </div>
+        <div className="flex items-center gap-3">
+          {state.status === "ready" ? <span className="text-xs font-semibold text-[#5b6e62]">{text.showing} {formatPrice(visibleProducts.length, locale)} {text.itemsLabel}</span> : null}
+          <label className="inline-flex items-center gap-2 text-xs font-bold text-[#344f3f]">
+            <span>{text.sortLabel}</span>
+            <select value={sortBy} onChange={(event) => setSortBy(event.target.value)} className="min-h-9 rounded-xl border border-[#d8dfd3] bg-[#fbfcf9] px-2.5 text-xs font-semibold text-[#173b2a] focus:border-[#438558] focus:outline-2 focus:outline-[#438558]">
+              <option value="newest">{text.sortNewest}</option>
+              <option value="price_asc">{text.sortPriceAsc}</option>
+              <option value="price_desc">{text.sortPriceDesc}</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <section className="mt-5" aria-label={text.browseLabel} aria-live="polite">
+        {state.status === "loading" ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" role="status" aria-label={text.load}>{Array.from({ length: 8 }, (_, index) => <ProductSkeleton key={index} label={text.load} />)}</div> : null}
         {state.status === "error" ? <div data-bondhu-no-fly className="rounded-[1.5rem] border border-red-200 bg-white px-6 py-9 text-center shadow-sm" role="alert"><span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-red-50 text-red-700"><RefreshCw className="h-6 w-6" aria-hidden="true" /></span><p className="mt-4 text-lg font-extrabold text-[#173b2a]">{text.errorTitle}</p><p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[#62736a]">{text.error}</p><button type="button" onClick={() => { setState((current) => ({ ...current, status: "loading" })); setRetryKey((value) => value + 1); }} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#247a4b] px-5 text-sm font-extrabold text-white transition hover:bg-[#1b633d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174f34]"><RefreshCw className="h-4 w-4" aria-hidden="true" />{text.retry}</button></div> : null}
         {state.status === "ready" && state.products.length === 0 ? <div data-bondhu-no-fly className="rounded-[1.5rem] border border-dashed border-[#cfd9c8] bg-white px-6 py-10 text-center shadow-sm sm:py-14"><span className="mx-auto grid h-16 w-16 place-items-center rounded-[1.3rem] bg-[#edf3e8] text-[#35794b]"><Store className="h-7 w-7" aria-hidden="true" /></span><h2 className="mt-4 text-xl font-extrabold tracking-[-.025em] text-[#173b2a]">{appliedFilters.q || appliedFilters.district ? text.filteredEmptyTitle : text.emptyTitle}</h2><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#68766e]">{appliedFilters.q || appliedFilters.district ? text.filteredEmpty : text.empty}</p>{(appliedFilters.q || appliedFilters.district) ? <button type="button" onClick={clearFilters} className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#c8d7c5] px-4 text-sm font-bold text-[#2e7146] hover:bg-[#f4f7f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#438558]"><X className="h-4 w-4" aria-hidden="true" />{text.emptyAction}</button> : null}</div> : null}
-        {state.status === "ready" && state.products.length > 0 ? <>
-          <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3">{state.products.map((product) => <ProductCard key={product._id} product={product} text={text} locale={locale} onBuy={openBuy} />)}</div>
+        {state.status === "ready" && state.products.length > 0 && visibleProducts.length === 0 ? <div data-bondhu-no-fly className="rounded-[1.5rem] border border-dashed border-[#cfd9c8] bg-white px-6 py-8 text-center shadow-sm"><p className="text-sm font-semibold text-[#53685a]">{text.categoryEmpty}</p><button type="button" onClick={() => setCategoryFilter("all")} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#c8d7c5] px-4 text-sm font-bold text-[#2e7146] hover:bg-[#f4f7f0]">{text.categoryAll}</button></div> : null}
+        {state.status === "ready" && visibleProducts.length > 0 ? <>
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visibleProducts.map((product) => <ProductCard key={product._id} product={product} text={text} locale={locale} onBuy={openBuy} />)}</div>
           <nav className="mt-7 flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-[#e2e4da] bg-white px-3 py-3 shadow-sm" aria-label={bn ? "পণ্যের পৃষ্ঠা" : "Product pages"}>
             <button type="button" onClick={() => changePage(page - 1)} disabled={page <= 1} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#d8dfd3] bg-white px-4 text-sm font-bold text-[#326d48] transition hover:bg-[#f4f7f0] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#438558]"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{text.previous}</button>
             <span className="px-2 text-sm font-bold text-[#52675a]">{text.page} {formatPrice(page, locale)} {text.of} {formatPrice(Math.max(state.pagination?.pages || 1, 1), locale)}</span>

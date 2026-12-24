@@ -9,6 +9,8 @@ import { useLang } from "@/lib/i18n/LanguageContext.js";
 
 const SEARCH_TERMS = {
   "/dashboard": "overview home ড্যাশবোর্ড সারসংক্ষেপ",
+  "/marketplace": "marketplace shop buy sell crops produce পণ্য বাজার কেনা বেচা",
+  "/market": "market price forecast dam transport বাজারদর পূর্বাভাস",
   "/my-farm": "field fields field fields মাঠ জমি",
   "/assistant": "ai chat chatbot সহকারী প্রশ্ন",
   "/handoff": "crop transition handoff window sowing ফসল পরিবর্তন বপন সময়",

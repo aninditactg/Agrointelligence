@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
-  Map as MapIcon,
+  ShoppingBag,
   Sprout,
   Wheat,
   Settings,
@@ -16,10 +16,10 @@ import { useAuth } from "@/contexts/AuthContext.js";
 
 const items = [
   { href: "/dashboard", icon: Sprout, key: "nav.dashboard" },
+  { href: "/marketplace", icon: ShoppingBag, key: "nav.marketplace" },
   { href: "/market", icon: Store, key: "publicHeader.market" },
   { href: "/handoff", icon: Wheat, key: "nav.handoff" },
   { href: "/climate", icon: BarChart3, key: "publicHeader.climateData" },
-  { href: "/map", icon: MapIcon, key: "nav.map" },
   { href: "/settings", icon: Settings, key: "nav.settings" },
 ];
 

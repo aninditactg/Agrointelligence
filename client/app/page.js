@@ -33,6 +33,7 @@ import {
   ScanLine,
   Smartphone,
   ShieldCheck,
+  ShoppingBag,
   Sprout,
   Store,
   Sun,
@@ -56,6 +57,7 @@ import {
   fetchSoilMoistureLatest,
 } from "@/services/api.js";
 import { PublicHeader, PublicFooter } from "@/components/layout/PublicChrome.js";
+import HomeMarketplaceShowcase from "@/components/home/HomeMarketplaceShowcase.js";
 import { Badge } from "@/components/ui/Badge.js";
 import { Button } from "@/components/ui/Button.js";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card.js";
@@ -471,6 +473,10 @@ export default function LandingPage() {
                   <span>{locale === "bn" ? "লগইন ছাড়া ঘুরে দেখুন" : "Explore without login"}</span>
                   <ArrowRight className="h-4 w-4 shrink-0 ml-auto" aria-hidden="true" />
                 </Link>
+                <Link href="/marketplace" className="kb-hero2-card kb-hero2-card-secondary">
+                  <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{locale === "bn" ? "কৃষক মার্কেটপ্লেস" : "Browse Marketplace"}</span>
+                </Link>
                 <Link href="/crop-rotation" className="kb-hero2-card kb-hero2-card-secondary">
                   <Sprout className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{locale === "bn" ? "ফসল পর্যায় ও আবহাওয়া" : "Crop Rotation & Weather"}</span>
@@ -500,6 +506,9 @@ export default function LandingPage() {
             <div className="kb-hero2-card-stage" id="landingBondhuStage" data-bondhu-anchor="home-hero" aria-hidden="true" />
           </div>
         </section>
+
+        {/* Direct Farmer E-Commerce Marketplace Showcase */}
+        <HomeMarketplaceShowcase />
 
         {/* SMS alerts: prominent, truthful discovery card. The real workflow is /settings. */}
         <section id="sms-alerts" aria-labelledby="sms-alerts-home-title" data-bondhu-no-fly className="scroll-mt-24 bg-surface px-4 py-12 sm:px-6 sm:py-16">

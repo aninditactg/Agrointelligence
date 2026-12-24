@@ -15,9 +15,11 @@ import {
   MessageSquare,
   MessageSquareText,
   Settings2,
+  ShoppingBag,
   SlidersHorizontal,
   Sparkles,
   Sprout,
+  Store,
   TrendingUp,
   UserRound,
   X,
@@ -188,12 +190,17 @@ export function PublicHeader() {
           </Link>
 
           <Link
-            href="/crop-rotation"
-            onClick={(e) => handleNavClick(e, "/crop-rotation")}
-            aria-current={isActive("/crop-rotation") ? "page" : undefined}
-            className={`kb-nav-link ${navClass("/crop-rotation")}`}
+            href="/marketplace"
+            onClick={(e) => handleNavClick(e, "/marketplace")}
+            aria-current={isActive("/marketplace") ? "page" : undefined}
+            className={`kb-nav-link inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs xl:text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald ${
+              isActive("/marketplace")
+                ? "bg-[#247A4B] text-white shadow-xs"
+                : "border border-[#247A4B]/30 bg-[#247A4B]/10 text-[#123D2A] hover:bg-[#247A4B]/20 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
+            }`}
           >
-            {t("publicHeader.cropRotation")}
+            <ShoppingBag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t("publicHeader.marketplace")}</span>
           </Link>
 
           <Link
@@ -203,6 +210,15 @@ export function PublicHeader() {
             className={`kb-nav-link ${navClass("/market")}`}
           >
             {t("publicHeader.market")}
+          </Link>
+
+          <Link
+            href="/crop-rotation"
+            onClick={(e) => handleNavClick(e, "/crop-rotation")}
+            aria-current={isActive("/crop-rotation") ? "page" : undefined}
+            className={`kb-nav-link ${navClass("/crop-rotation")}`}
+          >
+            {t("publicHeader.cropRotation")}
           </Link>
 
           <Link
@@ -222,15 +238,6 @@ export function PublicHeader() {
           >
             {t("common.howItWorks")}
           </Link>
-
-          <Link
-            href="/#about"
-            onClick={(e) => handleNavClick(e, "/#about")}
-            aria-current={isActive("/#about") ? "location" : undefined}
-            className={`kb-nav-link ${navClass("/#about")}`}
-          >
-            {t("common.about")}
-          </Link>
         </nav>
 
         {/* Right: Language, Theme, Auth / Profile */}
@@ -244,6 +251,15 @@ export function PublicHeader() {
 
           {/* User actions */}
           <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link
+              href="/marketplace"
+              aria-label={t("publicHeader.marketplace")}
+              title={t("publicHeader.marketplace")}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#247A4B]/30 bg-[#247A4B]/10 px-2.5 text-xs font-bold text-[#123D2A] transition-colors hover:bg-[#247A4B] hover:text-white dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300 xl:hidden"
+            >
+              <ShoppingBag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">{t("publicHeader.marketplace")}</span>
+            </Link>
             {isAuthenticated && user ? (
               <>
                 <Button href="/dashboard" size="sm" variant="primary" className="kb-public-dashboard-link h-9 rounded-full px-4 text-xs font-bold shadow-xs">
@@ -334,6 +350,17 @@ export function PublicHeader() {
           </div>
 
           <nav className="flex flex-col gap-1" aria-label="Mobile">
+            <Link
+              href="/marketplace"
+              onClick={() => setOpen(false)}
+              className="mb-1 flex items-center justify-between rounded-xl border border-[#247A4B]/25 bg-[#247A4B]/10 px-3 py-2.5 text-sm font-bold text-[#123D2A] transition-colors hover:bg-[#247A4B]/15 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300"
+            >
+              <span className="flex items-center gap-2">
+                <ShoppingBag className="h-4 w-4 text-[#247A4B] dark:text-emerald-300" aria-hidden="true" />
+                {t("publicHeader.marketplace")}
+              </span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
             {links.map((l) => (
               <Link
                 key={l.href}
@@ -357,6 +384,14 @@ export function PublicHeader() {
               </p>
               <div className="grid grid-cols-2 gap-1.5 pt-1">
                 <Link
+                  href="/marketplace/sell"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-2 rounded-xl bg-surface-2/70 p-2.5 text-xs font-semibold text-content hover:bg-surface-2"
+                >
+                  <Store className="h-4 w-4 text-[#247A4B]" />
+                  <span>{locale === "bn" ? "ফসল বিক্রি করুন" : "Sell Crop"}</span>
+                </Link>
+                <Link
                   href="/map"
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-2 rounded-xl bg-surface-2/70 p-2.5 text-xs font-semibold text-content hover:bg-surface-2"
@@ -367,7 +402,7 @@ export function PublicHeader() {
                 <Link
                   href="/assistant"
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 rounded-xl bg-surface-2/70 p-2.5 text-xs font-semibold text-content hover:bg-surface-2"
+                  className="col-span-2 flex items-center gap-2 rounded-xl bg-surface-2/70 p-2.5 text-xs font-semibold text-content hover:bg-surface-2"
                 >
                   <MessageSquare className="h-4 w-4 text-[#247A4B]" />
                   <span>{locale === "bn" ? "এআই সহকারী" : "AI Assistant"}</span>
@@ -489,6 +524,11 @@ export function PublicFooter() {
                 {locale === "bn" ? "কৃষি সেবা" : "Field Services"}
               </h3>
               <ul className="space-y-3 text-sm text-[#c0d2c5]">
+                <li>
+                  <Link href="/marketplace" className="transition-colors hover:text-[#c2e994] hover:underline underline-offset-4">
+                    {locale === "bn" ? "কৃষক মার্কেটপ্লেস" : "Farmer Marketplace"}
+                  </Link>
+                </li>
                 <li>
                   <Link href="/market" className="transition-colors hover:text-[#c2e994] hover:underline underline-offset-4">
                     {locale === "bn" ? "বাজারের তথ্য ও দর" : "Market Prices"}

@@ -34,6 +34,7 @@ export const translations = {
 
     nav: {
       dashboard: "Dashboard",
+      marketplace: "Marketplace",
       myFarm: "My Field",
       assistant: "AI Assistant",
       handoff: "Crop Transition (Handoff)",
@@ -54,7 +55,8 @@ export const translations = {
 
     publicHeader: {
       cropRotation: "Crop Rotation",
-      market: "Market",
+      marketplace: "Marketplace",
+      market: "Market Insights",
       climateData: "Weather & Soil",
       matiKohon: "Mati Kohon",
       exploreDashboard: "Explore Dashboard",
@@ -1296,6 +1298,7 @@ export const translations = {
 
     nav: {
       dashboard: "ড্যাশবোর্ড",
+      marketplace: "মার্কেটপ্লেস",
       myFarm: "আমার মাঠ",
       assistant: "এআই সহকারী",
       handoff: "ফসল পরিবর্তন (হ্যান্ডঅফ)",
@@ -1316,7 +1319,8 @@ export const translations = {
 
     publicHeader: {
       cropRotation: "ফসল পর্যায়ক্রম",
-      market: "বাজারদর",
+      marketplace: "মার্কেটপ্লেস",
+      market: "বাজার ও দাম",
       climateData: "আবহাওয়া ও মাটি",
       matiKohon: "মাটি কহন",
       exploreDashboard: "ড্যাশবোর্ড দেখুন",

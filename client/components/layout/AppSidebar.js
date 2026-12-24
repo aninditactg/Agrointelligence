@@ -23,6 +23,7 @@ import {
   ScanLine,
   Settings,
   ShieldCheck,
+  ShoppingBag,
   Sprout,
   Store,
   RefreshCw,
@@ -51,6 +52,7 @@ import {
 
 const icons = {
   "/dashboard": LayoutDashboard,
+  "/marketplace": ShoppingBag,
   "/my-farm": Sprout,
   "/market": Store,
   "/marketplace/my-listings": Store,
