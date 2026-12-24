@@ -60,7 +60,7 @@ export function createApp() {
       version: "1.0.0",
       status: "online",
       message: "Welcome to AgroIntelligence API. The backend service is active and running.",
-      documentation: "https://github.com/mahjabin-alif-lamiya/krishi-mama",
+      documentation: "https://github.com/aninditactg/Agrointelligence",
       endpoints: {
         health: "/api/v1/health",
         districts: "/api/v1/districts",
