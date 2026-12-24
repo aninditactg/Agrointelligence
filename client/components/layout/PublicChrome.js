@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -437,6 +438,15 @@ export function PublicFooter() {
           {/* Brand + description + transparency note */}
           <div className="flex flex-col items-start space-y-5 max-w-sm shrink-0">
             <BrandMark tone="dark" />
+            <Image
+              src="/images/footer-logo.png"
+              alt="AgroIntelligence footer logo"
+              width={120}
+              height={40}
+              unoptimized
+              className="h-10 w-auto mt-2 shrink-0 object-contain opacity-90"
+              priority
+            />
 
             <p className="text-sm leading-relaxed text-[#c0d2c5]">
               {t("footer.description")}
