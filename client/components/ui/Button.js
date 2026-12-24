@@ -7,7 +7,7 @@ import Link from "next/link";
  */
 const variantClasses = {
   primary:
-    "bg-emerald text-white hover:bg-emerald-strong shadow-km-sm disabled:opacity-50 disabled:hover:bg-emerald",
+    "bg-emerald-strong text-white hover:bg-forest-700 active:bg-forest-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 shadow-km-sm disabled:opacity-50 disabled:hover:bg-emerald-strong",
   forest: "bg-forest text-white hover:brightness-110 shadow-km-sm",
   hero: "border border-white/70 bg-white text-forest shadow-km-sm hover:bg-white/90 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-forest",
   heroOutline: "border border-white/60 bg-transparent text-white hover:border-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-forest",

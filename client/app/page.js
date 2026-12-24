@@ -606,12 +606,12 @@ export default function LandingPage() {
             ============================================================ */}
         <section id="interactive-previews" className="kb-reveal mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-3xl font-extrabold tracking-tight text-forest dark:text-green-100 sm:text-4xl">
-              {locale === "bn" ? t("landing.previewsTitle") : "Explore Application Previews"}
-            </h2>
-            <p className="mt-3 text-base text-muted">
-              {t("landing.previewsSub")}
-            </p>
+            <h2 className="kb-featured-eyebrow">
+  {locale === "bn" ? t("landing.previewsTitle") : "Explore Application Previews"}
+</h2>
+<p className="kb-featured-desc">
+  {locale === "bn" ? t("landing.previewsSub") : t("landing.previewsSub")}
+</p>
           </div>
 
           {/* Interactive Tab Switcher */}
@@ -1113,7 +1113,7 @@ export default function LandingPage() {
         {/* ============================================================
             0-7 & 7-14 DAY OUTLOOK (AUDIT CONTRACT PRESERVED)
             ============================================================ */}
-        <section id="outlook" aria-labelledby="outlook-title" className="scroll-mt-20 border-t border-line bg-gradient-to-b from-sky-50/50 via-surface to-emerald/5 dark:from-sky-950/15 px-4 py-14 sm:px-6 sm:py-20">
+        <section id="outlook" aria-labelledby="outlook-title" className="scroll-mt-20 border-t border-line bg-gradient-to-b from-sky-50/50 via-surface to-emerald/5 dark:bg-gradient-to-b dark:from-bg dark:via-surface dark:to-bg px-4 py-14 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-3xl text-center">
               <h2 id="outlook-title" className="text-3xl font-bold tracking-tight text-forest dark:text-emerald-300 sm:text-4xl">
@@ -1132,7 +1132,7 @@ export default function LandingPage() {
                   value={selectedDistrict}
                   onChange={(event) => setSelectedDistrict(event.target.value)}
                   aria-label={t("landing.outlookSelectLabel")}
-                  className="appearance-none rounded-xl border border-line bg-surface py-2.5 pl-9 pr-10 text-sm font-semibold text-content shadow-sm transition-colors cursor-pointer hover:border-emerald/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald/60 dark:bg-surface-card"
+                  className="appearance-none rounded-xl border border-line bg-surface py-2.5 pl-9 pr-10 text-sm font-semibold text-content shadow-sm transition-colors cursor-pointer hover:border-emerald/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald/60 dark:bg-surface"
                 >
                   {(locationDistricts.length > 0 ? locationDistricts : [{ code: "chattogram", nameEn: "Chattogram", nameBn: "চট্টগ্রাম" }, { code: "cumilla", nameEn: "Cumilla", nameBn: "কুমিল্লা" }]).map((district) => (
                     <option key={district.code} value={district.code}>
@@ -1147,7 +1147,7 @@ export default function LandingPage() {
             {forecastStatus === "loading" ? (
               <div className="mt-4 grid gap-6 lg:grid-cols-2" aria-busy="true">
                 {[0, 1].map((i) => (
-                  <div key={i} className="animate-pulse rounded-2xl border border-line bg-surface p-6 shadow-km-sm dark:bg-surface-card">
+                  <div key={i} className="animate-pulse rounded-2xl border border-line bg-surface p-6 shadow-km-sm dark:bg-surface">
                     <div className="h-5 w-40 rounded bg-surface-2" />
                     <div className="mt-2 h-4 w-28 rounded bg-surface-2" />
                     <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -1159,7 +1159,7 @@ export default function LandingPage() {
                 ))}
               </div>
             ) : !shortWindowSummary || !extendedWindowSummary ? (
-              <div className="mt-4 rounded-2xl border border-line bg-surface p-6 text-center shadow-km-sm dark:bg-surface-card">
+              <div className="mt-4 rounded-2xl border border-line bg-surface p-6 text-center shadow-km-sm dark:bg-surface">
                 <p className="text-sm text-muted">{t("landing.outlookUnavailable")}</p>
                 <Button href="/climate" variant="outline" size="sm" className="mt-4">
                   {t("landing.outlookUnavailableCta")}

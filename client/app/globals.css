@@ -1129,6 +1129,9 @@
   outline: 2px solid var(--km-forest);
   outline-offset: 2px;
 }
+.dark :focus-visible {
+  outline-color: #86efac;
+}
 
 /* ============================================================
    PART 2 — Premium homepage redesign styles
@@ -1270,6 +1273,7 @@
   transition: transform var(--kb-duration) var(--kb-ease), box-shadow var(--kb-duration) var(--kb-ease);
 }
 .kb-mobile-preview-button:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(15,55,35,0.14); }
+.dark .kb-mobile-preview-button { color: var(--km-emerald-text); }
 .kb-mobile-preview-button:focus-visible { outline: 2px solid #247a4b; outline-offset: 3px; }
 .kb-hero2-cta-assistant {
   display: inline-flex;
@@ -1388,6 +1392,10 @@
   box-shadow: var(--e2);
   transition: transform var(--kb-duration) var(--kb-ease), box-shadow var(--kb-duration) var(--kb-ease);
 }
+.dark .kb-flow-card {
+  background: var(--km-surface);
+  border-color: var(--km-border);
+}
 .kb-flow-card:hover { transform: translateY(-3px); box-shadow: var(--e3); }
 .kb-flow-step-tag {
   display: inline-flex;
@@ -1436,7 +1444,7 @@
   font-weight: 760;
   letter-spacing: -0.035em;
 }
-.kb-featured-desc { color: #62736A; font-size: 13px; line-height: 1.8; }
+.kb-featured-desc { color: var(--km-text-muted); font-size: 13px; line-height: 1.8; }
 .kb-featured-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1484,6 +1492,7 @@
   color: var(--km-forest);
   text-decoration: none;
 }
+.dark .kb-featured-link { color: var(--km-emerald-text); }
 .kb-featured-link:hover { text-decoration: underline; }
 /* --- Premium steps (Part 2 how-it-works restyle) --- */
 .kb-steps-modern {
@@ -1655,6 +1664,9 @@
 .kb-flow-intro h2 { margin: 7px 0; color: #173b2a; font-size: clamp(23px,3vw,32px); font-weight: 800; line-height: 1.2; text-wrap: balance; }
 .kb-flow-intro span { color: #62736a; font-size: 13px; line-height: 1.6; }
 .kb-flow-link { display: inline-flex; align-items: center; gap: 7px; width: fit-content; min-height: 42px; margin-top: 14px; color: #1d7044; font-size: 12px; font-weight: 750; text-decoration: none; }
+.dark .kb-flow-link,
+.dark .kb-flow-link:hover,
+.dark .kb-flow-link:focus-visible { color: #6ee7b7; }
 .kb-flow-link:hover { text-decoration: underline; }
 .kb-flow-link:focus-visible { outline: 2px solid #247a4b; outline-offset: 3px; border-radius: 5px; }
 .kb-flow-actions { display: flex; flex-wrap: wrap; gap: 12px; }
