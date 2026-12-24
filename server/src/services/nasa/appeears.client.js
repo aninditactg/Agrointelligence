@@ -108,7 +108,7 @@ export async function getModisCatalogue() {
  * Submits a point-sampling task to AppEEARS for Cumilla and Chattogram coordinates.
  */
 export async function submitAppeearsPointTask({
-  taskName = "krishi_mama_modis_point_v1",
+  taskName = "agrointelligence_modis_point_v1",
   startDate = "01-01-2024",
   endDate = "01-31-2024",
   coordinates = [

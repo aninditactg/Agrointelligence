@@ -1,4 +1,4 @@
-const DEVELOPMENT_JWT_FALLBACK = "krishi-mama-super-secure-jwt-signing-secret-key-32chars";
+const DEVELOPMENT_JWT_FALLBACK = "agrointelligence-super-secure-jwt-signing-secret-key-32chars";
 
 /** Resolve the signing key without ever allowing the development key in production. */
 export function resolveJwtSecret(nodeEnv, configuredSecret) {

@@ -64,7 +64,7 @@ async function main() {
     await ModisObservation.init();
     const toAppeearsDate = value => `${value.slice(5, 7)}-${value.slice(8, 10)}-${value.slice(0, 4)}`;
     const submitted = await submitAppeearsPointTask({
-      taskName: `krishi-mama-modis-${range.start}-${range.end}-${Date.now()}`,
+      taskName: `agrointelligence-modis-${range.start}-${range.end}-${Date.now()}`,
       startDate: toAppeearsDate(range.start), endDate: toAppeearsDate(range.end),
       coordinates: Object.entries(points).map(([id, p]) => ({ id, latitude: p.latitude, longitude: p.longitude, category: "district_ref" })),
     });

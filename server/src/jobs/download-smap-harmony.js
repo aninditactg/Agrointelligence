@@ -55,7 +55,7 @@ async function downloadFileWithRetry(fileUrl, authHeader) {
   for (let attempt = 1; attempt <= DOWNLOAD_ATTEMPTS; attempt += 1) {
     try {
       const fileRes = await fetch(fileUrl, {
-        headers: { Authorization: authHeader, "User-Agent": "KrishiMama/1.0" },
+        headers: { Authorization: authHeader, "User-Agent": "AgroIntelligence/1.0" },
         signal: AbortSignal.timeout(TIMEOUT_MS.file),
       });
       if (!fileRes.ok) throw new Error(`HTTP ${fileRes.status} from result host`);
@@ -114,7 +114,7 @@ async function processDistrict(dist, authHeader) {
     await new Promise((r) => setTimeout(r, 4000));
 
     const pollRes = await fetch(pollUrl, {
-      headers: { Authorization: authHeader, "User-Agent": "KrishiMama/1.0" },
+      headers: { Authorization: authHeader, "User-Agent": "AgroIntelligence/1.0" },
       signal: AbortSignal.timeout(TIMEOUT_MS.poll),
     });
 

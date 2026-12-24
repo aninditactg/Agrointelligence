@@ -170,7 +170,7 @@ test("health reports the connected fixture database and recent dataset verificat
   const body = await res.json();
   assert.equal(body.success, true);
   assert.equal(body.data.status, "ok");
-  assert.equal(body.data.service, "krishi-mama-api");
+  assert.equal(body.data.service, "agrointelligence-api");
   assert.equal(body.data.database.connected, true);
   assert.equal(body.data.dataset.configured, true);
   assert.equal(body.data.dataset.isPopulated, true);

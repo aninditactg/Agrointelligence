@@ -17,7 +17,7 @@
 1. [Project overview](#project-overview)
 2. [The agricultural problem](#the-agricultural-problem)
 3. [Our solution](#our-solution)
-4. [How AgroIntelligence works](#how-krishi-mama-works)
+4. [How AgroIntelligence works](#how-agrointelligence-works)
 5. [Features and implementation status](#features-and-implementation-status)
 6. [NASA datasets](#nasa-datasets)
 7. [Agricultural and geographic data sources](#agricultural-and-geographic-data-sources)
@@ -564,7 +564,6 @@ WMO-No. 1203 climate-normals guidance and the statistical references (Hyndman & 
 Development journey reconstructed from Git history (read-only; 39 frontend commits + 23 backend commits, 2026-11-07 → 2026-11-12):
 
 - **codeinfinite19** (Shahed Hassan) — project initialization and architecture, NASA ingestion platform, science engine, multi-agent phase orchestration, dashboards and handoff UX, authentication hardening, test suites. (Most commits in both repos.)
-- **mahjabin-alif-lamiya** — login/registration UI, navigation, footer, and crop-rotation UI contributions; email-and-phone authentication support.
 
 AI agents (Antigravity, Codex, OpenCode) contributed as documented in the [AI disclosure](#ai-assisted-development-and-contribution-disclosure); their work was human-reviewed, tested, and validated. Confirmed presenter names/roles beyond the Git authors are not documented in the workspace and are therefore not invented here.
 

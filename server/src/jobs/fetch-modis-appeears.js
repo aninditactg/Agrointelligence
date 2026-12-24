@@ -141,7 +141,7 @@ async function main() {
     console.log(`\n[1/5] Resuming existing AppEEARS task (${taskId}) — no new task submitted.`);
   } else {
     // 1. Submit Point Task
-    const taskName = `krishi_mama_modis_${Date.now()}`;
+    const taskName = `agrointelligence_modis_${Date.now()}`;
     console.log(`\n[1/5] Submitting point sampling task (${taskName})...`);
     const submission = await submitAppeearsPointTask({
       taskName,

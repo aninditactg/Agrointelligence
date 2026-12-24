@@ -68,7 +68,7 @@ export async function getHealth(req, res) {
 
   return successResponse(res, 200, {
     status: overallStatus,
-    service: "krishi-mama-api",
+    service: "agrointelligence-api",
     version: "v1",
     environment: process.env.NODE_ENV || "development",
     database: {

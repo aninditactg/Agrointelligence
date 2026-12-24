@@ -24,7 +24,7 @@ async function runTaskSubmission() {
   try {
     console.log("[task] Authenticating with NASA AppEEARS via official login endpoint...");
     const taskResponse = await submitAppeearsPointTask({
-      taskName: `krishi_mama_modis_point_${Date.now()}`,
+      taskName: `agrointelligence_modis_point_${Date.now()}`,
       startDate: "01-01-2024",
       endDate: "01-31-2024",
       coordinates: [

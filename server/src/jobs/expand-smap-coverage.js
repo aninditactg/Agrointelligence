@@ -52,7 +52,7 @@ async function submitHarmony(districtCode, dateRange, authHeader) {
   const url = `${SMAP.harmonyBaseUrl}/${SMAP.collectionConceptId}/ogc-api-coverages/1.0.0/collections/all/coverage/rangeset?subset=lat(${subset.lat})&subset=lon(${subset.lon})&subset=time("${startUtc}":"${endUtc}")&forceAsync=true`;
   // Harmony job submission is a POST without a known idempotency key; don't
   // retry it automatically because a lost response could create duplicate jobs.
-  const response = await fetchWithRetry(url, { headers: { Authorization: authHeader, "User-Agent": "KrishiMama/1.0" }, signal: AbortSignal.timeout(60000) }, { attempts: 1 });
+  const response = await fetchWithRetry(url, { headers: { Authorization: authHeader, "User-Agent": "AgroIntelligence/1.0" }, signal: AbortSignal.timeout(60000) }, { attempts: 1 });
   if (response.status === 401) throw new Error("NASA Harmony authentication failed (HTTP 401)");
   if (response.status === 403) throw new Error("NASA Harmony authorization failed (HTTP 403)");
   if (response.status === 429) throw new Error("NASA Harmony rate limit reached (HTTP 429)");
@@ -62,7 +62,7 @@ async function submitHarmony(districtCode, dateRange, authHeader) {
   const pollUrl = `${SMAP.harmonyBaseUrl}/jobs/${submitted.jobID}`;
   for (let attempt = 0; attempt < 45; attempt += 1) {
     await sleep(4000);
-    const poll = await fetchWithRetry(pollUrl, { headers: { Authorization: authHeader, "User-Agent": "KrishiMama/1.0" }, signal: AbortSignal.timeout(30000) });
+    const poll = await fetchWithRetry(pollUrl, { headers: { Authorization: authHeader, "User-Agent": "AgroIntelligence/1.0" }, signal: AbortSignal.timeout(30000) });
     if (poll.status === 401 || poll.status === 403 || poll.status === 429) {
       throw new Error(`NASA Harmony poll stopped on HTTP ${poll.status}`);
     }
@@ -209,7 +209,7 @@ async function main() {
         } catch (error) {
           // Only ENOENT is expected; surface other filesystem errors.
           if (error.code !== "ENOENT") throw error;
-          const file = await fetchWithRetry(link.href, { headers: { Authorization: authHeader, "User-Agent": "KrishiMama/1.0" }, signal: AbortSignal.timeout(60000) });
+          const file = await fetchWithRetry(link.href, { headers: { Authorization: authHeader, "User-Agent": "AgroIntelligence/1.0" }, signal: AbortSignal.timeout(60000) });
           if (file.status === 401 || file.status === 403 || file.status === 429) throw new Error(`NASA Harmony download stopped on HTTP ${file.status}`);
           if (!file.ok) throw new Error(`NASA Harmony download returned HTTP ${file.status}`);
           const bytes = Buffer.from(await file.arrayBuffer());
