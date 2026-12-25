@@ -1993,3 +1993,118 @@ html.kb-mobile-preview-frame nextjs-portal { display: none !important; }
   mask-image: linear-gradient(90deg, transparent 20%, transparent 40%, #000 68%);
   -webkit-mask-image: linear-gradient(90deg, transparent 20%, transparent 40%, #000 68%);
 }
+/* ==========================================
+   AgroIntelligence - Homepage Dark Mode Fix
+   ========================================== */
+
+/* Main Website Background */
+.dark .kb-story-home {
+  background-color: #0f1f17;
+  color: #ecfdf5;
+}
+
+/* 1. How It Works Cards */
+.dark .kb-story-home .kb-flow-card {
+  background: #182d22;
+  border-color: #345443;
+  color: #ecfdf5;
+}
+
+.dark .kb-story-home .kb-flow-card:hover {
+  background: #203b2d;
+  border-color: #4ade80;
+}
+
+.dark .kb-flow-card h2,
+.dark .kb-flow-card h3,
+.dark .kb-flow-card h4 {
+  color: #ecfdf5;
+}
+
+.dark .kb-flow-card p {
+  color: #c1d5c8;
+}
+
+.dark .kb-story-home .kb-flow-link {
+  color: #6ee7b7;
+}
+
+.dark .kb-flow-link:hover {
+  color: #a7f3d0;
+}
+
+/* 2. Explore Application Previews */
+.dark .kb-story-home #interactive-previews {
+  background-color: #0f1f17;
+}
+
+.dark #interactive-previews h2 {
+  color: #ecfdf5;
+}
+
+.dark #interactive-previews > div:first-child > p {
+  color: #c1d5c8;
+}
+
+/* 3. Core Services Section */
+.dark .kb-story-home .kb-featured {
+  background: #0f1f17;
+}
+
+.dark .kb-story-home .kb-featured-eyebrow,
+.dark .kb-story-home .kb-featured-title {
+  color: #ecfdf5;
+}
+
+.dark .kb-story-home .kb-featured-desc {
+  color: #c1d5c8;
+}
+
+/* Core Services Cards */
+.dark .kb-story-home .kb-featured-card {
+  background: #182d22;
+  border-color: #345443;
+}
+
+.dark .kb-story-home .kb-featured-card:hover {
+  background: #203b2d;
+  border-color: #4ade80;
+}
+
+.dark .kb-story-home .kb-featured-title-2 {
+  color: #ecfdf5;
+}
+
+.dark .kb-story-home .kb-featured-body {
+  color: #c1d5c8;
+}
+
+.dark .kb-story-home .kb-featured-link {
+  color: #6ee7b7;
+}
+
+.dark .kb-story-home .kb-featured-link:hover {
+  color: #a7f3d0;
+}
+
+/* 4. Mobile Preview Section */
+.dark .kb-story-home .kb-mobile-preview-row {
+  background: #0f1f17;
+}
+
+.dark .kb-story-home .kb-mobile-preview-button {
+  background: #182d22;
+  color: #6ee7b7;
+  border: 1px solid #345443;
+}
+
+.dark .kb-story-home .kb-mobile-preview-button:hover {
+  background: #203b2d;
+  color: #a7f3d0;
+}
+
+/* 5. Card Icons */
+.dark .kb-story-home .kb-featured-icon {
+  background: #244536;
+  color: #6ee7b7;
+}
