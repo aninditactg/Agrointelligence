@@ -71,6 +71,7 @@ const featuredCards = [
   { icon: CloudSun, objKey: "cardWeather", href: "/climate", image: "/img/photos/weather-climate.jpg" },
   { icon: Tractor, objKey: "cardCrops", href: "/crop-rotation", image: "/img/photos/crop-rotation-cycle.jpg" },
   { icon: MessageSquare, objKey: "cardAssistant", href: "/assistant", image: "/img/photos/ai-assistant.avif" },
+  { icon: ScanLine, objKey: "cardScanner", href: "/disease-detection", image: "/img/photos/transplanting.jpg" },
   { icon: Globe, objKey: "cardMap", href: "/map", image: "/img/photos/nasa-modis-bangladesh.jpg" },
   { icon: Tractor, objKey: "cardMyFarm", href: "/my-farm", image: "/img/photos/farmer-rajshahi.jpg" },
   { icon: Database, objKey: "cardData", href: "/data-sources", image: "/img/photos/trusted-agri-data.jpg" },

@@ -8,6 +8,7 @@ import {
   deleteAssistantConversation,
   sendAssistantMessage,
   getApiBaseUrl,
+  getGoogleAuthEndpoint,
 } from "../services/api.js";
 
 test("API Client: Assistant & Chat History Contracts", async (t) => {
@@ -16,6 +17,53 @@ test("API Client: Assistant & Chat History Contracts", async (t) => {
     assert.ok(url);
     assert.match(url, /^https?:\/\//);
     assert.equal(url.endsWith("/"), false);
+  });
+
+  await t.test("Google auth API base URL always includes the versioned API path", () => {
+    const originalBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+    const originalAlias = process.env.NEXT_PUBLIC_API_URL;
+    const cases = [
+      ["https://agrointelligence-api.onrender.com", "https://agrointelligence-api.onrender.com/api/v1"],
+      ["https://agrointelligence-api.onrender.com/api", "https://agrointelligence-api.onrender.com/api/v1"],
+      ["https://agrointelligence-api.onrender.com/api/v1/", "https://agrointelligence-api.onrender.com/api/v1"],
+    ];
+
+    try {
+      delete process.env.NEXT_PUBLIC_API_URL;
+      for (const [configured, expected] of cases) {
+        process.env.NEXT_PUBLIC_API_BASE_URL = configured;
+        assert.equal(getApiBaseUrl(), expected);
+        assert.equal(getGoogleAuthEndpoint(), `${expected}/auth/google`);
+      }
+    } finally {
+      if (originalBaseUrl === undefined) delete process.env.NEXT_PUBLIC_API_BASE_URL;
+      else process.env.NEXT_PUBLIC_API_BASE_URL = originalBaseUrl;
+      if (originalAlias === undefined) delete process.env.NEXT_PUBLIC_API_URL;
+      else process.env.NEXT_PUBLIC_API_URL = originalAlias;
+    }
+  });
+
+  await t.test("deployed frontend falls back to the production API while local development stays local", () => {
+    const originalBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+    const originalAlias = process.env.NEXT_PUBLIC_API_URL;
+    const hadWindow = Object.hasOwn(globalThis, "window");
+    const originalWindow = globalThis.window;
+
+    try {
+      delete process.env.NEXT_PUBLIC_API_BASE_URL;
+      delete process.env.NEXT_PUBLIC_API_URL;
+      globalThis.window = { location: { hostname: "agriculture-rabbi23.vercel.app" } };
+      assert.equal(getApiBaseUrl(), "https://agrointelligence-api.onrender.com/api/v1");
+      globalThis.window.location.hostname = "localhost";
+      assert.equal(getApiBaseUrl(), "http://localhost:5001/api/v1");
+    } finally {
+      if (originalBaseUrl === undefined) delete process.env.NEXT_PUBLIC_API_BASE_URL;
+      else process.env.NEXT_PUBLIC_API_BASE_URL = originalBaseUrl;
+      if (originalAlias === undefined) delete process.env.NEXT_PUBLIC_API_URL;
+      else process.env.NEXT_PUBLIC_API_URL = originalAlias;
+      if (hadWindow) globalThis.window = originalWindow;
+      else delete globalThis.window;
+    }
   });
 
   await t.test("sendAssistantMessage structures body correctly", async () => {

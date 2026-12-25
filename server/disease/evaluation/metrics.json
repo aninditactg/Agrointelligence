@@ -1,0 +1,318 @@
+{
+  "dataset": "crop_disease_100",
+  "images": 100,
+  "classes": 10,
+  "split": [
+    70,
+    10,
+    20
+  ],
+  "augmented_train_samples": 210,
+  "selected": {
+    "backbone": "efficientnet_b0",
+    "classifier": "knn k=1",
+    "augmented": true,
+    "cv_mean": 0.9286666666666668,
+    "cv_std": 0.041290300179205354,
+    "val_f1": 0.7666666666666666,
+    "backbone_ms": 472.6
+  },
+  "accuracy": 0.9,
+  "accuracy_ci95": [
+    0.6989617935882066,
+    0.9721341060158468
+  ],
+  "balanced_accuracy": 0.9,
+  "macro_precision": 0.95,
+  "macro_recall": 0.9,
+  "macro_f1": 0.8999999999999998,
+  "per_class": {
+    "Chili___healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Chili___leaf_curl": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Maize___common_rust": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Maize___healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Potato___healthy": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1-score": 0.6666666666666666,
+      "support": 2.0
+    },
+    "Potato___late_blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Rice___brown_spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Rice___healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Tomato___early_blight": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1-score": 0.6666666666666666,
+      "support": 2.0
+    },
+    "Tomato___healthy": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1-score": 0.6666666666666666,
+      "support": 2.0
+    },
+    "accuracy": 0.9,
+    "macro avg": {
+      "precision": 0.95,
+      "recall": 0.9,
+      "f1-score": 0.8999999999999998,
+      "support": 20.0
+    },
+    "weighted avg": {
+      "precision": 0.95,
+      "recall": 0.9,
+      "f1-score": 0.8999999999999998,
+      "support": 20.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Chili___healthy",
+      "Chili___leaf_curl",
+      "Maize___common_rust",
+      "Maize___healthy",
+      "Potato___healthy",
+      "Potato___late_blight",
+      "Rice___brown_spot",
+      "Rice___healthy",
+      "Tomato___early_blight",
+      "Tomato___healthy"
+    ],
+    "matrix": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  "model_mb": 17.8,
+  "inference_latency_ms": {
+    "median": 147.4,
+    "p95": 520.7,
+    "samples": 20
+  },
+  "test_files": [
+    "tomato_early_blight/tomato_early_blight_04.jpg",
+    "chili_healthy/chili_healthy_04.jpg",
+    "maize_common_rust/maize_common_rust_08.jpg",
+    "chili_healthy/chili_healthy_05.jpg",
+    "potato_late_blight/potato_late_blight_01.jpg",
+    "maize_healthy/maize_healthy_06.jpg",
+    "maize_common_rust/maize_common_rust_05.jpg",
+    "rice_brown_spot/rice_brown_spot_09.jpg",
+    "potato_healthy/potato_healthy_10.jpg",
+    "chili_leaf_curl/chili_leaf_curl_07.jpg",
+    "maize_healthy/maize_healthy_05.jpg",
+    "tomato_healthy/tomato_healthy_10.jpg",
+    "chili_leaf_curl/chili_leaf_curl_03.jpg",
+    "tomato_healthy/tomato_healthy_09.jpg",
+    "rice_brown_spot/rice_brown_spot_02.jpg",
+    "rice_healthy/rice_healthy_08.jpg",
+    "rice_healthy/rice_healthy_07.jpg",
+    "potato_healthy/potato_healthy_04.jpg",
+    "tomato_early_blight/tomato_early_blight_06.jpg",
+    "potato_late_blight/potato_late_blight_05.jpg"
+  ],
+  "test_true": [
+    "Tomato___early_blight",
+    "Chili___healthy",
+    "Maize___common_rust",
+    "Chili___healthy",
+    "Potato___late_blight",
+    "Maize___healthy",
+    "Maize___common_rust",
+    "Rice___brown_spot",
+    "Potato___healthy",
+    "Chili___leaf_curl",
+    "Maize___healthy",
+    "Tomato___healthy",
+    "Chili___leaf_curl",
+    "Tomato___healthy",
+    "Rice___brown_spot",
+    "Rice___healthy",
+    "Rice___healthy",
+    "Potato___healthy",
+    "Tomato___early_blight",
+    "Potato___late_blight"
+  ],
+  "test_predicted": [
+    "Tomato___healthy",
+    "Chili___healthy",
+    "Maize___common_rust",
+    "Chili___healthy",
+    "Potato___late_blight",
+    "Maize___healthy",
+    "Maize___common_rust",
+    "Rice___brown_spot",
+    "Tomato___healthy",
+    "Chili___leaf_curl",
+    "Maize___healthy",
+    "Tomato___healthy",
+    "Chili___leaf_curl",
+    "Tomato___healthy",
+    "Rice___brown_spot",
+    "Rice___healthy",
+    "Rice___healthy",
+    "Potato___healthy",
+    "Tomato___early_blight",
+    "Potato___late_blight"
+  ],
+  "onnx_v2_pytorch_parity": {
+    "max_feature_diff": 2.8133392333984375e-05,
+    "prediction_agreement": 1.0,
+    "source": "Claude V2 training run on the identical backbone.onnx file"
+  },
+  "note": "Small-data proof of concept: 10 genuine images per class, 2 held-out test images per class. 95% Wilson CI is wide; not field-validated diagnosis."
+}

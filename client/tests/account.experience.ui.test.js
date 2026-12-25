@@ -20,6 +20,9 @@ test("Google sign-in keeps the GIS flow and offers the configured backend OAuth 
   const register = read("app/register/page.js");
   assert.match(button, /verifyGoogleIdTokenDirect/);
   assert.match(button, /getGoogleAuthEndpoint\(\)/);
+  assert.match(button, /if \(!status\.success\)/);
+  assert.match(button, /Could not load Google sign-in settings/);
+  assert.match(button, /Google sign-in is not configured on the server/);
   assert.match(button, /AUTH_RETURN_KEY/);
   assert.match(button, /scriptLoadTimer/);
   assert.match(button, /alternate sign-in option/);

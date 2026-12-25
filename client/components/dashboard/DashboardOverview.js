@@ -7,6 +7,7 @@ import {
   Droplets,
   Map,
   MessageCircle,
+  ScanLine,
   Sprout,
   Store,
   Sun,
@@ -20,6 +21,7 @@ import { useLang } from "@/lib/i18n/LanguageContext.js";
 import { useAuth } from "@/contexts/AuthContext.js";
 
 const actions = [
+  { href: "/disease-detection", icon: ScanLine, en: "Crop health", bn: "ফসলের স্বাস্থ্য", detailEn: "Experimental leaf-photo scanner", detailBn: "পরীক্ষামূলক পাতা-ছবি স্ক্যানার" },
   { href: "/my-farm", icon: Sprout, en: "My field", bn: "আমার মাঠ", detailEn: "Review your field records", detailBn: "মাঠের তথ্য ও কাজ দেখুন" },
   { href: "/assistant", icon: MessageCircle, en: "Ask the assistant", bn: "সহকারীর পরামর্শ নিন", detailEn: "Continue with an agricultural question", detailBn: "কৃষি বিষয়ে প্রশ্ন করুন" },
   { href: "/market", icon: Store, en: "Market information", bn: "বাজার তথ্য", detailEn: "Browse available market records", detailBn: "বাজারদর ও লাভ হিসাব দেখুন" },

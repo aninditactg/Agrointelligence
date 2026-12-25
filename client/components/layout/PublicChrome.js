@@ -14,6 +14,7 @@ import {
   Menu,
   MessageSquare,
   MessageSquareText,
+  ScanLine,
   Settings2,
   ShoppingBag,
   SlidersHorizontal,
@@ -84,7 +85,7 @@ export function PublicHeader() {
   };
 
   const navClass = (href) =>
-    `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs xl:text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald ${
+    `inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald 2xl:px-3.5 2xl:text-sm ${
       isActive(href)
         ? "bg-[#247A4B]/15 text-[#123D2A] font-bold shadow-xs dark:bg-emerald-950/60 dark:text-emerald-300"
         : "text-muted hover:text-content hover:bg-surface-2"
@@ -171,20 +172,20 @@ export function PublicHeader() {
   );
 
   return (
-    <header className="sticky top-2 z-50 mx-auto w-full min-w-0 max-w-7xl rounded-2xl border border-line/90 bg-surface/95 px-3 py-2 text-content shadow-km-sm backdrop-blur-md transition-colors duration-200">
-      <div className="flex h-14 w-full min-w-0 items-center justify-between gap-1 px-2 sm:gap-3 sm:px-4">
+    <header className="sticky top-2 z-50 mx-auto w-full min-w-0 max-w-7xl rounded-2xl border border-line/90 bg-surface/95 px-2 py-2 text-content shadow-km-sm backdrop-blur-md transition-colors duration-200 sm:px-3">
+      <div className="flex h-14 w-full min-w-0 items-center gap-2 px-1 sm:px-2 xl:gap-3">
         {/* Left: Brand */}
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 shrink-0 items-center">
           <BrandMark tone="light" showSubtitle={false} />
         </div>
 
         {/* Center: Desktop Navigation */}
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-1" aria-label="Primary">
           <Link
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
             aria-current={isActive("/") ? "page" : undefined}
-            className={`kb-nav-link ${navClass("/")}`}
+            className={`kb-nav-link shrink-0 whitespace-nowrap ${navClass("/")}`}
           >
             {t("common.home")}
           </Link>
@@ -193,7 +194,7 @@ export function PublicHeader() {
             href="/marketplace"
             onClick={(e) => handleNavClick(e, "/marketplace")}
             aria-current={isActive("/marketplace") ? "page" : undefined}
-            className={`kb-nav-link inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs xl:text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald ${
+            className={`kb-nav-link inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald 2xl:px-3.5 2xl:text-sm ${
               isActive("/marketplace")
                 ? "bg-[#247A4B] text-white shadow-xs"
                 : "border border-[#247A4B]/30 bg-[#247A4B]/10 text-[#123D2A] hover:bg-[#247A4B]/20 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
@@ -207,7 +208,7 @@ export function PublicHeader() {
             href="/market"
             onClick={(e) => handleNavClick(e, "/market")}
             aria-current={isActive("/market") ? "page" : undefined}
-            className={`kb-nav-link ${navClass("/market")}`}
+            className={`kb-nav-link shrink-0 whitespace-nowrap ${navClass("/market")}`}
           >
             {t("publicHeader.market")}
           </Link>
@@ -216,7 +217,7 @@ export function PublicHeader() {
             href="/crop-rotation"
             onClick={(e) => handleNavClick(e, "/crop-rotation")}
             aria-current={isActive("/crop-rotation") ? "page" : undefined}
-            className={`kb-nav-link ${navClass("/crop-rotation")}`}
+            className={`kb-nav-link shrink-0 whitespace-nowrap ${navClass("/crop-rotation")}`}
           >
             {t("publicHeader.cropRotation")}
           </Link>
@@ -225,7 +226,7 @@ export function PublicHeader() {
             href="/climate"
             onClick={(e) => handleNavClick(e, "/climate")}
             aria-current={isActive("/climate") ? "page" : undefined}
-            className={`kb-nav-link ${navClass("/climate")}`}
+            className={`kb-nav-link shrink-0 whitespace-nowrap ${navClass("/climate")}`}
           >
             {t("publicHeader.climateData")}
           </Link>
@@ -234,57 +235,58 @@ export function PublicHeader() {
             href="/#how-it-works"
             onClick={(e) => handleNavClick(e, "/#how-it-works")}
             aria-current={isActive("/#how-it-works") ? "location" : undefined}
-            className={`kb-nav-link ${navClass("/#how-it-works")}`}
+            className={`kb-nav-link shrink-0 whitespace-nowrap ${navClass("/#how-it-works")}`}
           >
             {t("common.howItWorks")}
           </Link>
         </nav>
 
         {/* Right: Language, Theme, Auth / Profile */}
-        <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-1.5 xl:flex">
+        <div className="ml-auto flex min-w-0 shrink-0 items-center gap-1.5 xl:gap-2">
+          <div className="hidden shrink-0 items-center gap-1 xl:flex">
             <LanguageSwitcher />
             <ThemeSwitcher />
           </div>
 
-          <div className="hidden h-5 w-px bg-line/80 mx-0.5 xl:block" />
+          <div className="hidden h-5 w-px shrink-0 bg-line/80 xl:block" />
 
           {/* User actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex min-w-0 shrink-0 items-center gap-1.5">
             <Link
               href="/marketplace"
               aria-label={t("publicHeader.marketplace")}
               title={t("publicHeader.marketplace")}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#247A4B]/30 bg-[#247A4B]/10 px-2.5 text-xs font-bold text-[#123D2A] transition-colors hover:bg-[#247A4B] hover:text-white dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300 xl:hidden"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#247A4B]/30 bg-[#247A4B]/10 px-2.5 text-xs font-bold text-[#123D2A] transition-colors hover:bg-[#247A4B] hover:text-white dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300 xl:hidden"
             >
               <ShoppingBag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">{t("publicHeader.marketplace")}</span>
             </Link>
+
             {isAuthenticated && user ? (
               <>
-                <Button href="/dashboard" size="sm" variant="primary" className="kb-public-dashboard-link h-9 rounded-full px-4 text-xs font-bold shadow-xs">
+                <Button href="/dashboard" size="sm" variant="primary" className="kb-public-dashboard-link hidden h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-[11px] font-bold shadow-xs sm:inline-flex xl:px-4 xl:text-xs">
                   {dashboardLabel}
                 </Button>
 
                 {/* Profile dropdown */}
-                <div className="relative" ref={profileRef}>
+                <div className="relative shrink-0" ref={profileRef}>
                   <button
                     type="button"
                     aria-haspopup="menu"
                     aria-expanded={profileOpen}
                     aria-label={t("publicHeader.profileMenu")}
                     onClick={() => setProfileOpen((v) => !v)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface p-1 pr-2.5 text-xs text-content shadow-xs transition-colors hover:border-emerald/40 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald cursor-pointer"
+                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface p-1 text-xs text-content shadow-xs transition-colors hover:border-emerald/40 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald cursor-pointer 2xl:pr-2.5"
                   >
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#123D2A] text-[11px] font-bold text-white shadow-xs">
                       {avatarInitial}
                     </span>
-                    <span className="kb-mobile-profile-name max-w-20 truncate font-semibold sm:max-w-24">{displayName}</span>
-                    <ChevronDown className={`kb-mobile-profile-chevron h-3 w-3 shrink-0 text-muted transition-transform duration-200 ${profileOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                    <span className="kb-mobile-profile-name hidden max-w-24 truncate font-semibold 2xl:inline">{displayName}</span>
+                    <ChevronDown className={`kb-mobile-profile-chevron hidden h-3 w-3 shrink-0 text-muted transition-transform duration-200 2xl:block ${profileOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                   </button>
 
                   {profileOpen && (
-                    <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-line bg-surface p-2 shadow-xl animate-in fade-in duration-150">
+                    <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-line bg-surface p-2 shadow-xl animate-in fade-in duration-150">
                       <div className="mb-2 border-b border-line px-3 py-2">
                         <p className="truncate text-sm font-semibold text-content">{displayName}</p>
                         {user.email ? <p className="truncate text-xs text-muted">{user.email}</p> : null}
@@ -305,20 +307,22 @@ export function PublicHeader() {
                 </div>
               </>
             ) : !isLoading ? (
-              <div className="flex items-center gap-2">
-                <Button href="/login" size="sm" variant="primary" className="h-9 rounded-full px-4 text-xs font-bold">
+              <div className="flex shrink-0 items-center gap-1.5">
+                <Button href="/login" size="sm" variant="primary" className="h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-xs font-bold xl:px-4">
                   {t("auth.login")}
                 </Button>
                 <Link
                   href="/register"
-                  className="hidden rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-content transition-colors hover:bg-surface-2 sm:inline-block"
+                  className="hidden shrink-0 whitespace-nowrap rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-content transition-colors hover:bg-surface-2 sm:inline-block"
                 >
                   {locale === "bn" ? "নিবন্ধন" : "Register"}
                 </Link>
               </div>
-            ) : null}
+            ) : (
+              <div className="h-9 w-20 shrink-0 animate-pulse rounded-full bg-surface-2" aria-hidden="true" />
+            )}
 
-            {isAuthenticated && user ? <NotificationCenter /> : null}
+            {isAuthenticated && user ? <div className="shrink-0"><NotificationCenter /></div> : null}
           </div>
 
           {/* Mobile hamburger button */}
@@ -328,7 +332,7 @@ export function PublicHeader() {
             aria-controls="public-mobile-navigation"
             aria-label={open ? (locale === "bn" ? "মেনু বন্ধ করুন" : "Close menu") : (locale === "bn" ? "মেনু খুলুন" : "Open menu")}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-content transition-colors hover:bg-surface-2 xl:hidden cursor-pointer"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-content transition-colors hover:bg-surface-2 xl:hidden cursor-pointer"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -400,6 +404,14 @@ export function PublicHeader() {
                   <span>{locale === "bn" ? "কৃষি মানচিত্র" : "National Map"}</span>
                 </Link>
                 <Link
+                  href="/disease-detection"
+                  onClick={() => setOpen(false)}
+                  className="col-span-2 flex items-center gap-2 rounded-xl bg-surface-2/70 p-2.5 text-xs font-semibold text-content hover:bg-surface-2"
+                >
+                  <ScanLine className="h-4 w-4 text-[#247A4B]" aria-hidden="true" />
+                  <span>{t("scanner.title")}</span>
+                </Link>
+                <Link
                   href="/assistant"
                   onClick={() => setOpen(false)}
                   className="col-span-2 flex items-center gap-2 rounded-xl bg-surface-2/70 p-2.5 text-xs font-semibold text-content hover:bg-surface-2"
@@ -434,10 +446,10 @@ export function PublicHeader() {
               </div>
             ) : !isLoading ? (
               <div className="mt-3 grid grid-cols-2 gap-2 pt-2 border-t border-line">
-                <Button href="/login" size="sm" variant="primary" className="w-full text-xs font-bold">
+                <Button href="/login" size="sm" variant="primary" className="w-full text-xs font-bold" onClick={() => setOpen(false)}>
                   {t("auth.login")}
                 </Button>
-                <Button href="/register" size="sm" variant="outline" className="w-full text-xs font-bold">
+                <Button href="/register" size="sm" variant="outline" className="w-full text-xs font-bold" onClick={() => setOpen(false)}>
                   {locale === "bn" ? "নিবন্ধন" : "Register"}
                 </Button>
               </div>
@@ -445,7 +457,7 @@ export function PublicHeader() {
 
             {isAuthenticated && user ? (
               <div className="mt-3">
-                <Button href="/dashboard" size="sm" className="w-full font-bold">
+                <Button href="/dashboard" size="sm" className="w-full font-bold" onClick={() => setOpen(false)}>
                   {dashboardLabel}
                 </Button>
               </div>

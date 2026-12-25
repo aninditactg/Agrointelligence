@@ -5,8 +5,8 @@ import { geminiAssistantClient } from "../src/services/ai/gemini.client.js";
 
 function mockProvider(t, { grounded, general }) {
   t.mock.method(geminiAssistantClient, "isConfigured", () => true);
-  if (grounded) t.mock.method(geminiAssistantClient, "generateGroundedResponse", grounded);
-  if (general) t.mock.method(geminiAssistantClient, "generateGeneralAgriculturalResponse", general);
+  const response = grounded || general;
+  if (response) t.mock.method(geminiAssistantClient, "generateGroundedResponse", response);
 }
 
 test("supported environmental tasks stay on the grounded tool route", async (t) => {
@@ -56,17 +56,17 @@ test("supported market forecasts stay on the existing grounded forecast route", 
 
 test("unseen agricultural questions use the existing provider without ML/data tools", async (t) => {
   let request;
-  let groundedCalls = 0;
+  let providerCalls = 0;
   mockProvider(t, {
-    grounded: async () => { groundedCalls += 1; return { answer: "unused", executedTools: [], modelUsed: "mock-grounded" }; },
-    general: async (input) => {
+    grounded: async (input) => {
+      providerCalls += 1;
       request = input;
       return { answer: "Mulch can reduce direct soil evaporation. Check that the layer does not touch the plant stem.", executedTools: [], modelUsed: "mock-general" };
     },
   });
 
   const result = await new AssistantChatService().handleChat({ message: "How can I reduce water loss with mulch in my vegetable garden?" });
-  assert.equal(groundedCalls, 0);
+  assert.equal(providerCalls, 1);
   assert.equal(request.message, "How can I reduce water loss with mulch in my vegetable garden?");
   assert.deepEqual(request.conversationHistory, []);
   assert.equal(result.meta.model, "mock-general");
@@ -77,7 +77,7 @@ test("unseen agricultural questions use the existing provider without ML/data to
 test("Bangla agricultural questions use the general provider and preserve conversation context", async (t) => {
   let request;
   mockProvider(t, {
-    general: async (input) => {
+    grounded: async (input) => {
       request = input;
       return { answer: "মালচ মাটির ওপর ঢেকে দিন; ফসল ও জমির অবস্থা জানালে আরও নির্দিষ্টভাবে বলা যাবে।", executedTools: [], modelUsed: "mock-general" };
     },
@@ -136,7 +136,7 @@ test("vague messages get a short agricultural follow-up instead of a fabricated 
 
 test("provider failure uses the safe deterministic response for unsupported agricultural questions", async (t) => {
   mockProvider(t, {
-    general: async () => { throw new Error("provider unavailable"); },
+    grounded: async () => { throw new Error("provider unavailable"); },
   });
   const result = await new AssistantChatService().handleChat({ message: "How can I manage an unfamiliar crop pest safely?" });
   assert.match(result.answer, /could not prepare a reliable answer/i);

@@ -217,7 +217,9 @@ export function useVoiceInput({ onFinalTranscript, onInterimTranscript, uiLangua
       setErrorDetails(error.message || "Could not access the microphone.");
     }
   }, [releaseStream, transcribeRecording, uiLanguage]);
-  startMediaRecorderRef.current = startMediaRecorderFallback;
+  useEffect(() => {
+    startMediaRecorderRef.current = startMediaRecorderFallback;
+  }, [startMediaRecorderFallback]);
 
   const startListening = useCallback(async () => {
     setErrorCode(null);

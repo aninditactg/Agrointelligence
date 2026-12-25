@@ -49,3 +49,10 @@ audit-*.log
 # Reference bundles
 krishi_client/public/matikohon/
 
+
+# Generated crop disease datasets (reproducible via scripts/prepare_crop_disease_dataset.py)
+/datasets/
+
+# Python cache
+__pycache__/
+*.pyc

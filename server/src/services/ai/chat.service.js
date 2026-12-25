@@ -1445,13 +1445,13 @@ async function generateDeterministicFallback({ message, district, crop = null, f
       dataQuality = "incomplete_or_unavailable";
       limitations.push("This service does not diagnose crop disease from a general text description.");
       answer = language === "bn"
-        ? "ফসলের নাম ও পাতার বা গাছের লক্ষণ ছাড়া নির্ভরযোগ্য রোগ-পোকার পরামর্শ দিতে পারছি না। ফসলের নাম, কী লক্ষণ দেখা যাচ্ছে এবং কতটা জমিতে হয়েছে তা জানান; নিশ্চিত হওয়ার আগে কীটনাশক প্রয়োগ করবেন না।"
-        : "I could not prepare a reliable answer about pests or disease without the crop and visible symptoms. Share the crop, symptoms, and how much of the field is affected; do not apply a pesticide before confirming the problem.";
+        ? "ফসলের নাম ও পাতার বা গাছের লক্ষণ ছাড়া নির্ভরযোগ্য রোগ-পোকার পরামর্শ দিতে পারছি না। ফসলের নাম, কী লক্ষণ দেখা যাচ্ছে এবং কতটা জমিতে হয়েছে তা জানান; নিশ্চিত হওয়ার আগে কীটনাশক প্রয়োগ করবেন না। পাতার পরিষ্কার ছবি থাকলে পরীক্ষামূলক ফসল স্বাস্থ্য স্ক্যানার (/disease-detection) ব্যবহার করতে পারেন—এটি গবেষণা প্রোটোটাইপ, ফলাফল কৃষি কর্মকর্তার সঙ্গে যাচাই করুন।"
+        : "I could not prepare a reliable answer about pests or disease without the crop and visible symptoms. Share the crop, symptoms, and how much of the field is affected; do not apply a pesticide before confirming the problem. With a clear leaf photo, you can also try the experimental Crop Health Scanner (/disease-detection); it is a research prototype, so verify any result with a local agricultural officer.";
     } else {
       dataQuality = "capability_help";
       answer = language === "bn"
-        ? "আমি আপনার নির্বাচিত খামারের সংরক্ষিত ফসল, কার্যক্রম ও জীবনচক্রের তথ্য, উপলভ্য NASA পর্যবেক্ষণ, আবহাওয়া এবং ফসল পঞ্জিকা নিয়ে সাহায্য করতে পারি। কোনো তথ্য না থাকলে তা স্পষ্ট করে জানাব। আপনি কোন বিষয়টি জানতে চান?"
-        : "I can help with your selected farm's saved crop, activities and lifecycle, available NASA observations, weather, and crop-calendar information. I will say when information is unavailable. What would you like to know?";
+        ? "আমি আপনার নির্বাচিত খামারের সংরক্ষিত ফসল, কার্যক্রম ও জীবনচক্রের তথ্য, উপলভ্য NASA পর্যবেক্ষণ, আবহাওয়া এবং ফসল পঞ্জিকা নিয়ে সাহায্য করতে পারি। পাতার ছবি দিয়ে পরীক্ষামূলক রোগ শনাক্তকরণের জন্য /disease-detection স্ক্যানারও আছে (মডেল উপলব্ধ হলে)। কোনো তথ্য না থাকলে তা স্পষ্ট করে জানাব। আপনি কোন বিষয়টি জানতে চান?"
+        : "I can help with your selected farm's saved crop, activities and lifecycle, available NASA observations, weather, and crop-calendar information. For an experimental leaf-photo disease check, the Crop Health Scanner is at /disease-detection (when the trained model is available). I will say when information is unavailable. What would you like to know?";
     }
   }
 

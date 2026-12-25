@@ -82,7 +82,13 @@ export default function GoogleSignInButton({ onSuccess, onError, label = "Contin
       try {
         const status = await fetchGoogleAuthStatus();
         if (!active) return;
-        if (!status.success || !status.data?.configured || !status.data?.clientId) {
+        if (!status.success) {
+          showError(status.status === 0
+            ? "Could not reach the sign-in service. Please try again."
+            : "Could not load Google sign-in settings. Check the production API URL and try again.");
+          return;
+        }
+        if (!status.data?.configured || !status.data?.clientId) {
           showError("Google sign-in is not configured on the server.");
           return;
         }

@@ -25,6 +25,7 @@ import {
   Pause,
   Play,
   Plus,
+  ScanLine,
   Send,
   Sparkles,
   Square,
@@ -842,6 +843,15 @@ function AssistantContent() {
 
                         {/* Message Text */}
                         <div className="whitespace-pre-line text-sm leading-relaxed [overflow-wrap:anywhere]">{msg.text}</div>
+                        {!isUser && typeof msg.text === "string" && msg.text.includes("/disease-detection") && (
+                          <Link
+                            href="/disease-detection"
+                            className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-emerald/30 bg-surface px-3 text-xs font-semibold text-emerald transition hover:bg-surface-2"
+                          >
+                            <ScanLine className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            {t("scanner.title")}
+                          </Link>
+                        )}
                         {!isUser && (
                           <div className="mt-3 flex justify-end">
                             <button type="button" disabled={advisorySaveState[msg.id] === "saving" || advisorySaveState[msg.id] === "saved"} onClick={() => handleSaveAssistantReply(msg)} aria-live="polite" className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-forest-300 bg-surface px-2.5 py-1 text-xs font-semibold text-forest-800 transition hover:bg-surface-2 disabled:cursor-default disabled:opacity-70 dark:border-forest-700 dark:text-forest-200">

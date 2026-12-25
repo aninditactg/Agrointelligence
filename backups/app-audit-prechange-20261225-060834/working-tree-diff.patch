@@ -1,0 +1,12 @@
+diff --git a/client/.env.example b/client/.env.example
+index 99fa0f2..67b3352 100644
+--- a/client/.env.example
++++ b/client/.env.example
+@@ -4,4 +4,7 @@
+ 
+ # Base URL of the AgroIntelligence backend REST API (no trailing slash)
+ # Also accepts NEXT_PUBLIC_API_URL as a backward-compatible alias
++# Local development:
+ NEXT_PUBLIC_API_BASE_URL=http://localhost:5001/api/v1
++# Production (Vercel) - CRITICAL: Set this in Vercel Environment Variables
++NEXT_PUBLIC_API_BASE_URL=https://agrointelligence-api.onrender.com/api/v1

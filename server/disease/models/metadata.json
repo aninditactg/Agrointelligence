@@ -1,0 +1,38 @@
+{
+  "classes": [
+    "Chili___healthy",
+    "Chili___leaf_curl",
+    "Maize___common_rust",
+    "Maize___healthy",
+    "Potato___healthy",
+    "Potato___late_blight",
+    "Rice___brown_spot",
+    "Rice___healthy",
+    "Tomato___early_blight",
+    "Tomato___healthy"
+  ],
+  "crops": [
+    "Chili",
+    "Maize",
+    "Potato",
+    "Rice",
+    "Tomato"
+  ],
+  "backbone": "efficientnet_b0",
+  "backbone_source": "timm efficientnet_b0_ra-3dd342df.pth (Apache-2.0), ONNX exported in crop-disease module V2",
+  "classifier": "knn k=1",
+  "augmented": true,
+  "score_type": "knn_nearest_cosine_similarity",
+  "min_similarity": 0.4910556674003601,
+  "min_sharpness": 46.66047668457031,
+  "min_margin": 0.145,
+  "sklearn": "1.9.1",
+  "preprocessing": "224x224 bicubic, ImageNet mean/std",
+  "dataset": "crop_disease_100 (100 images, 10/class)",
+  "split": [
+    70,
+    10,
+    20
+  ],
+  "uncertainty_note": "min_margin is half the median validation correct-class margin; heuristic, not field-calibrated"
+}

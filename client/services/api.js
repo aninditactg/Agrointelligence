@@ -7,6 +7,16 @@
  */
 
 const DEFAULT_BASE_URL = "http://localhost:5001/api/v1";
+const PRODUCTION_BASE_URL = "https://agrointelligence-api.onrender.com/api/v1";
+const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+function normalizeApiBaseUrl(value) {
+  const candidate = typeof value === "string" ? value.trim().replace(/\/+$/, "") : "";
+  if (!candidate) return DEFAULT_BASE_URL;
+  if (/\/api\/v1$/i.test(candidate)) return candidate;
+  if (/\/api$/i.test(candidate)) return `${candidate}/v1`;
+  return `${candidate}/api/v1`;
+}
 
 export function compareCropRotations(input) {
   return request("/rotations/compare", { method: "POST", body: JSON.stringify(input) });
@@ -188,8 +198,12 @@ export function respondToOfficerReview(id, officerResponse) {
 }
 
 export function getApiBaseUrl() {
-  const envUrl = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL;
-  let url = (envUrl && typeof envUrl === "string" ? envUrl : DEFAULT_BASE_URL).replace(/\/+$/, "");
+  const envUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+  const hostname = typeof window !== "undefined" ? window.location.hostname : "";
+  const fallbackUrl = hostname && !LOCAL_HOSTNAMES.has(hostname)
+    ? PRODUCTION_BASE_URL
+    : DEFAULT_BASE_URL;
+  let url = normalizeApiBaseUrl(envUrl || fallbackUrl);
   if (typeof window !== "undefined") {
     if (window.location.hostname === "127.0.0.1" && url.includes("localhost")) {
       url = url.replace("localhost", "127.0.0.1");
@@ -218,7 +232,7 @@ async function request(endpoint, options = {}) {
       credentials: "include",
       headers: {
         Accept: "application/json",
-        "Content-Type": "application/json",
+        ...(options.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
         ...(options.headers || {}),
       },
       // Avoid Next.js caching issues for fresh data
@@ -1020,4 +1034,44 @@ export async function fetchCropWeatherPlanning(params = {}) {
   if (params.farmId) query.set("farmId", params.farmId);
   const qs = query.toString() ? `?${query.toString()}` : "";
   return request(`/weather/crop-planning${qs}`);
+}
+
+/**
+ * GET /api/v1/disease/model-info
+ * Reports whether the genuine trained ONNX + KNN inference model is deployed,
+ * along with metadata and actual held-out evaluation metrics.
+ */
+export function fetchCropDiseaseStatus() {
+  return request("/disease/model-info", { timeoutMs: 10000 });
+}
+
+/** GET /api/v1/disease/classes — supported crops and the 10 trained class labels. */
+export function fetchCropDiseaseClasses() {
+  return request("/disease/classes", { timeoutMs: 10000 });
+}
+
+/**
+ * POST /api/v1/disease/predict
+ * Multipart upload of a leaf image plus the farmer-selected crop and language.
+ * Never fabricates a prediction; structured errors are returned on failure.
+ */
+export function analyzeCropDisease({ crop, image, lang = "en" }) {
+  if (!image) {
+    return Promise.resolve({
+      success: false,
+      status: 400,
+      error: { code: "NO_IMAGE", message: "Select a leaf image first." },
+    });
+  }
+  const form = new FormData();
+  form.append("crop", crop);
+  form.append("lang", lang === "bn" ? "bn" : "en");
+  form.append("image", image, image.name || "leaf.jpg");
+
+  return request("/disease/predict", {
+    method: "POST",
+    body: form,
+    headers: { Accept: "application/json" },
+    timeoutMs: 60000,
+  });
 }

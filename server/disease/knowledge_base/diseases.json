@@ -1,0 +1,326 @@
+{
+ "Rice___brown_spot": {
+  "name": {
+   "en": "Brown spot",
+   "bn": "বাদামী দাগ রোগ"
+  },
+  "symptoms": {
+   "en": "Oval brown spots on leaves.",
+   "bn": "পাতায় ডিম্বাকার বাদামী দাগ।"
+  },
+  "causes": {
+   "en": "A fungus, often worse in nutrient-poor or water-stressed crops.",
+   "bn": "ছত্রাক; পুষ্টির অভাব বা পানির সংকটে বাড়ে।"
+  },
+  "prevention": {
+   "en": "Healthy seed and balanced fertiliser.",
+   "bn": "সুস্থ বীজ ও সুষম সার।"
+  },
+  "management": {
+   "en": "Correct soil nutrition and water stress.",
+   "bn": "মাটির পুষ্টি ও পানির ব্যবস্থা ঠিক করুন।"
+  },
+  "crop": {
+   "en": "Rice",
+   "bn": "ধান"
+  },
+  "expert": {
+   "en": "Consult your local agriculture officer if symptoms spread, you are unsure, or before using any chemical.",
+   "bn": "রোগ ছড়ালে, নিশ্চিত না হলে বা কোনো রাসায়নিক ব্যবহারের আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+  },
+  "references": [],
+  "source_review": "pending"
+ },
+ "Tomato___early_blight": {
+  "name": {
+   "en": "Early blight",
+   "bn": "আগাম ধসা"
+  },
+  "symptoms": {
+   "en": "Brown spots with rings, usually on older leaves first.",
+   "bn": "বলয়যুক্ত বাদামী দাগ, সাধারণত পুরোনো পাতায় আগে।"
+  },
+  "causes": {
+   "en": "A fungus favoured by warm, humid weather.",
+   "bn": "ছত্রাক; উষ্ণ আর্দ্র আবহাওয়ায় বাড়ে।"
+  },
+  "prevention": {
+   "en": "Rotate crops, mulch and avoid wetting leaves.",
+   "bn": "শস্য পর্যায়, মালচিং, পাতা ভেজানো এড়ান।"
+  },
+  "management": {
+   "en": "Remove affected leaves and debris.",
+   "bn": "আক্রান্ত পাতা ও আবর্জনা সরান।"
+  },
+  "crop": {
+   "en": "Tomato",
+   "bn": "টমেটো"
+  },
+  "expert": {
+   "en": "Consult your local agriculture officer if symptoms spread, you are unsure, or before using any chemical.",
+   "bn": "রোগ ছড়ালে, নিশ্চিত না হলে বা কোনো রাসায়নিক ব্যবহারের আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+  },
+  "references": [
+   "https://extension.umn.edu/diseases/early-blight-tomato"
+  ],
+  "source_review": "reference found, text not yet expert-reviewed"
+ },
+ "Potato___late_blight": {
+  "name": {
+   "en": "Late blight",
+   "bn": "নাবি ধসা"
+  },
+  "symptoms": {
+   "en": "Dark water-soaked patches, sometimes pale mould underneath.",
+   "bn": "কালচে ভেজা দাগ, কখনো পাতার নিচে সাদাটে ছত্রাক।"
+  },
+  "causes": {
+   "en": "A water mould that spreads fast in cool, wet weather.",
+   "bn": "ঠান্ডা ভেজা আবহাওয়ায় দ্রুত ছড়ানো জীবাণু।"
+  },
+  "prevention": {
+   "en": "Certified seed tubers and good drainage.",
+   "bn": "প্রত্যয়িত বীজ আলু ও ভালো নিষ্কাশন।"
+  },
+  "management": {
+   "en": "Act urgently: isolate affected plants and contact an officer.",
+   "bn": "দ্রুত ব্যবস্থা নিন: আক্রান্ত গাছ আলাদা করুন ও কর্মকর্তাকে জানান।"
+  },
+  "crop": {
+   "en": "Potato",
+   "bn": "আলু"
+  },
+  "expert": {
+   "en": "Consult your local agriculture officer if symptoms spread, you are unsure, or before using any chemical.",
+   "bn": "রোগ ছড়ালে, নিশ্চিত না হলে বা কোনো রাসায়নিক ব্যবহারের আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+  },
+  "references": [
+   "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-blights"
+  ],
+  "source_review": "reference found, text not yet expert-reviewed"
+ },
+ "Maize___common_rust": {
+  "name": {
+   "en": "Common rust",
+   "bn": "মরিচা রোগ"
+  },
+  "symptoms": {
+   "en": "Small reddish-brown pustules on leaves.",
+   "bn": "পাতায় ছোট লালচে বাদামী ফোস্কা।"
+  },
+  "causes": {
+   "en": "A wind-borne fungus favoured by cool, humid weather.",
+   "bn": "বাতাসে ছড়ানো ছত্রাক; ঠান্ডা আর্দ্রতায় বাড়ে।"
+  },
+  "prevention": {
+   "en": "Grow resistant varieties.",
+   "bn": "রোগ-সহনশীল জাত চাষ করুন।"
+  },
+  "management": {
+   "en": "Monitor spread and seek advice.",
+   "bn": "বিস্তার লক্ষ্য করুন ও পরামর্শ নিন।"
+  },
+  "crop": {
+   "en": "Maize",
+   "bn": "ভুট্টা"
+  },
+  "expert": {
+   "en": "Consult your local agriculture officer if symptoms spread, you are unsure, or before using any chemical.",
+   "bn": "রোগ ছড়ালে, নিশ্চিত না হলে বা কোনো রাসায়নিক ব্যবহারের আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+  },
+  "references": [],
+  "source_review": "pending"
+ },
+ "Chili___leaf_curl": {
+  "name": {
+   "en": "Leaf curl",
+   "bn": "পাতা কোঁকড়ানো রোগ"
+  },
+  "symptoms": {
+   "en": "Curled, crinkled leaves and stunted growth.",
+   "bn": "পাতা কোঁকড়ানো ও গাছ খাটো।"
+  },
+  "causes": {
+   "en": "Usually a virus spread by whiteflies; mites or thrips can look similar.",
+   "bn": "সাধারণত সাদা মাছিবাহিত ভাইরাস; মাকড় বা থ্রিপসেও একই রকম দেখায়।"
+  },
+  "prevention": {
+   "en": "Healthy seedlings and vector control.",
+   "bn": "সুস্থ চারা ও বাহক পোকা দমন।"
+  },
+  "management": {
+   "en": "Remove badly affected plants.",
+   "bn": "বেশি আক্রান্ত গাছ তুলে ফেলুন।"
+  },
+  "crop": {
+   "en": "Chili",
+   "bn": "মরিচ"
+  },
+  "expert": {
+   "en": "Consult your local agriculture officer if symptoms spread, you are unsure, or before using any chemical.",
+   "bn": "রোগ ছড়ালে, নিশ্চিত না হলে বা কোনো রাসায়নিক ব্যবহারের আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+  },
+  "references": [],
+  "source_review": "pending"
+ },
+ "Rice___healthy": {
+  "name": {
+   "en": "Healthy",
+   "bn": "সুস্থ"
+  },
+  "symptoms": {
+   "en": "No obvious disease signs in this photo.",
+   "bn": "ছবিতে রোগের স্পষ্ট লক্ষণ নেই।"
+  },
+  "causes": {
+   "en": "Not applicable.",
+   "bn": "প্রযোজ্য নয়।"
+  },
+  "prevention": {
+   "en": "Keep monitoring, water properly and keep the field clean.",
+   "bn": "নিয়মিত পর্যবেক্ষণ করুন, সঠিক সেচ দিন ও জমি পরিষ্কার রাখুন।"
+  },
+  "management": {
+   "en": "No treatment needed.",
+   "bn": "চিকিৎসার প্রয়োজন নেই।"
+  },
+  "crop": {
+   "en": "Rice",
+   "bn": "ধান"
+  },
+  "expert": {
+   "en": "Consult your local agriculture officer if symptoms spread, you are unsure, or before using any chemical.",
+   "bn": "রোগ ছড়ালে, নিশ্চিত না হলে বা কোনো রাসায়নিক ব্যবহারের আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+  },
+  "references": [],
+  "source_review": "pending"
+ },
+ "Tomato___healthy": {
+  "name": {
+   "en": "Healthy",
+   "bn": "সুস্থ"
+  },
+  "symptoms": {
+   "en": "No obvious disease signs in this photo.",
+   "bn": "ছবিতে রোগের স্পষ্ট লক্ষণ নেই।"
+  },
+  "causes": {
+   "en": "Not applicable.",
+   "bn": "প্রযোজ্য নয়।"
+  },
+  "prevention": {
+   "en": "Keep monitoring, water properly and keep the field clean.",
+   "bn": "নিয়মিত পর্যবেক্ষণ করুন, সঠিক সেচ দিন ও জমি পরিষ্কার রাখুন।"
+  },
+  "management": {
+   "en": "No treatment needed.",
+   "bn": "চিকিৎসার প্রয়োজন নেই।"
+  },
+  "crop": {
+   "en": "Tomato",
+   "bn": "টমেটো"
+  },
+  "expert": {
+   "en": "Consult your local agriculture officer if symptoms spread, you are unsure, or before using any chemical.",
+   "bn": "রোগ ছড়ালে, নিশ্চিত না হলে বা কোনো রাসায়নিক ব্যবহারের আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+  },
+  "references": [],
+  "source_review": "pending"
+ },
+ "Potato___healthy": {
+  "name": {
+   "en": "Healthy",
+   "bn": "সুস্থ"
+  },
+  "symptoms": {
+   "en": "No obvious disease signs in this photo.",
+   "bn": "ছবিতে রোগের স্পষ্ট লক্ষণ নেই।"
+  },
+  "causes": {
+   "en": "Not applicable.",
+   "bn": "প্রযোজ্য নয়।"
+  },
+  "prevention": {
+   "en": "Keep monitoring, water properly and keep the field clean.",
+   "bn": "নিয়মিত পর্যবেক্ষণ করুন, সঠিক সেচ দিন ও জমি পরিষ্কার রাখুন।"
+  },
+  "management": {
+   "en": "No treatment needed.",
+   "bn": "চিকিৎসার প্রয়োজন নেই।"
+  },
+  "crop": {
+   "en": "Potato",
+   "bn": "আলু"
+  },
+  "expert": {
+   "en": "Consult your local agriculture officer if symptoms spread, you are unsure, or before using any chemical.",
+   "bn": "রোগ ছড়ালে, নিশ্চিত না হলে বা কোনো রাসায়নিক ব্যবহারের আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+  },
+  "references": [],
+  "source_review": "pending"
+ },
+ "Maize___healthy": {
+  "name": {
+   "en": "Healthy",
+   "bn": "সুস্থ"
+  },
+  "symptoms": {
+   "en": "No obvious disease signs in this photo.",
+   "bn": "ছবিতে রোগের স্পষ্ট লক্ষণ নেই।"
+  },
+  "causes": {
+   "en": "Not applicable.",
+   "bn": "প্রযোজ্য নয়।"
+  },
+  "prevention": {
+   "en": "Keep monitoring, water properly and keep the field clean.",
+   "bn": "নিয়মিত পর্যবেক্ষণ করুন, সঠিক সেচ দিন ও জমি পরিষ্কার রাখুন।"
+  },
+  "management": {
+   "en": "No treatment needed.",
+   "bn": "চিকিৎসার প্রয়োজন নেই।"
+  },
+  "crop": {
+   "en": "Maize",
+   "bn": "ভুট্টা"
+  },
+  "expert": {
+   "en": "Consult your local agriculture officer if symptoms spread, you are unsure, or before using any chemical.",
+   "bn": "রোগ ছড়ালে, নিশ্চিত না হলে বা কোনো রাসায়নিক ব্যবহারের আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+  },
+  "references": [],
+  "source_review": "pending"
+ },
+ "Chili___healthy": {
+  "name": {
+   "en": "Healthy",
+   "bn": "সুস্থ"
+  },
+  "symptoms": {
+   "en": "No obvious disease signs in this photo.",
+   "bn": "ছবিতে রোগের স্পষ্ট লক্ষণ নেই।"
+  },
+  "causes": {
+   "en": "Not applicable.",
+   "bn": "প্রযোজ্য নয়।"
+  },
+  "prevention": {
+   "en": "Keep monitoring, water properly and keep the field clean.",
+   "bn": "নিয়মিত পর্যবেক্ষণ করুন, সঠিক সেচ দিন ও জমি পরিষ্কার রাখুন।"
+  },
+  "management": {
+   "en": "No treatment needed.",
+   "bn": "চিকিৎসার প্রয়োজন নেই।"
+  },
+  "crop": {
+   "en": "Chili",
+   "bn": "মরিচ"
+  },
+  "expert": {
+   "en": "Consult your local agriculture officer if symptoms spread, you are unsure, or before using any chemical.",
+   "bn": "রোগ ছড়ালে, নিশ্চিত না হলে বা কোনো রাসায়নিক ব্যবহারের আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+  },
+  "references": [],
+  "source_review": "pending"
+ }
+}

@@ -23,6 +23,7 @@ import {
   ListTodo,
   Check,
   Play,
+  ScanLine,
   SkipForward,
 } from "lucide-react";
 
@@ -31,6 +32,17 @@ import { useLang } from "@/lib/i18n/LanguageContext.js";
 import { useAuth } from "@/contexts/AuthContext.js";
 import { fetchCropCatalog, fetchFarms, deleteFarm, fetchActivitiesOverview, updateFarmActivity } from "@/services/api.js";
 import { dispatchFarmNotificationUpdate } from "@/lib/farmNotificationEvents.js";
+
+const SCANNER_CROP_BY_NAME = {
+  rice: "rice", paddy: "rice", "t. aman rice": "rice", "boro rice": "rice", "aus rice": "rice",
+  tomato: "tomato", potato: "potato", "sweet potato": "potato",
+  maize: "maize", corn: "maize", chili: "chili", chilli: "chili", pepper: "chili",
+};
+
+function scannerCropForFarm(farm) {
+  const key = String(farm?.crop?.cropName || "").trim().toLowerCase();
+  return SCANNER_CROP_BY_NAME[key] || "rice";
+}
 
 function MyFarmPage() {
   const { t, lang } = useLang();
@@ -446,14 +458,24 @@ function MyFarmPage() {
               </div>
 
               {/* Card Footer Actions */}
-              <div className="mt-5 flex items-center justify-between border-t border-stone-100 pt-4 dark:border-line">
-                <Link
-                  href={`/my-farm/${farm._id}`}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-100 px-3 text-sm font-semibold text-forest transition-colors hover:bg-emerald-200 hover:text-forest-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-climate dark:text-emerald-300"
-                >
-                  {t("myFarm.viewDetails")}
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </Link>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-4 dark:border-line">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    href={`/my-farm/${farm._id}`}
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-100 px-3 text-sm font-semibold text-forest transition-colors hover:bg-emerald-200 hover:text-forest-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-climate dark:text-emerald-300"
+                  >
+                    {t("myFarm.viewDetails")}
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    href={`/disease-detection?crop=${encodeURIComponent(scannerCropForFarm(farm))}`}
+                    title={t("scanner.scanMyCrop")}
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-emerald/30 bg-emerald/10 px-3 text-sm font-semibold text-forest transition-colors hover:bg-emerald/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald dark:text-emerald-300"
+                  >
+                    <ScanLine className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="hidden sm:inline">{t("scanner.scanMyCrop")}</span>
+                  </Link>
+                </div>
 
                 <div className="flex items-center gap-1">
                   <Link

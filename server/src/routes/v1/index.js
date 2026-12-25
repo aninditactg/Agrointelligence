@@ -26,6 +26,7 @@ import officerReviewRoutes from "./officerreview.routes.js";
 import savedAdvisoryRoutes from "./savedadvisory.routes.js";
 import smsSubscriptionRoutes from "./smsSubscription.routes.js";
 import marketplaceRoutes from "./marketplace.routes.js";
+import diseaseRoutes from "../../../disease/backend/routes/disease.routes.js";
 
 const router = Router();
 
@@ -53,5 +54,6 @@ router.use("/officer-reviews", officerReviewRoutes);
 router.use("/saved-advisories", savedAdvisoryRoutes);
 router.use("/sms-subscriptions", smsSubscriptionRoutes);
 router.use("/marketplace", marketplaceRoutes);
+router.use("/disease", diseaseRoutes);
 
 export default router;
