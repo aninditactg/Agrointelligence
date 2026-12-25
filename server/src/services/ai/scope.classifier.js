@@ -8,9 +8,13 @@ export function isAgricultureRelatedMessage(message) {
   return typeof message === "string" && AGRICULTURE_TERMS.test(message);
 }
 
+// Requests that are clearly not about farming or this platform (coding, trivia, creative writing, etc.).
+const NON_AGRI_REQUEST = /\b(?:write\b.*\b(?:code|component|program|script|function|class|app|api|html|css|react|vue|python|java|sql)\b|build\b.*\b(?:component|app|website|api|script|program)\b|create\b.*\b(?:component|app|website|api|script|program)\b|react component|javascript|typescript|python script|sql query|capital of\b|who is the president|sing a song|write a poem|tell me a joke|movie review|football score)\b/i;
+
 export function classifyAssistantScope(message, history = []) {
   const text = String(message || "").trim();
   if (isAgricultureRelatedMessage(text)) return "agriculture";
+  if (NON_AGRI_REQUEST.test(text)) return "out_of_scope";
   if (PLATFORM_HELP.test(text)) return "platform";
   if (GREETING.test(text)) return "greeting";
   if (VAGUE_MESSAGE.test(text)) return "clarification";

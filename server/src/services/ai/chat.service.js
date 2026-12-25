@@ -273,16 +273,9 @@ function buildCropCoverageNotice(crop, message, district) {
 function isGeneralHelpOrGreeting(message) {
   if (!message || typeof message !== "string") return false;
   const msg = message.toLowerCase().trim();
-  return (
-    /^hello\b/i.test(msg) ||
-    /^hi\b/i.test(msg) ||
-    /^hey\b/i.test(msg) ||
-    /how can you help/i.test(msg) ||
-    /help/i.test(msg) ||
-    /সাহায্য/i.test(msg) ||
-    /নমস্কার/i.test(msg) ||
-    /সালাম/i.test(msg)
-  );
+  return /^(?:hello|hi|hey|help|help me|i need help|what can you do|how can you help(?: me)?|can you help me)[.!?\s]*$/i.test(msg) ||
+    /^(?:সাহায্য|নমস্কার|সালাম|আসসালামু আলাইকুম)[!?\s।]*$/i.test(msg) ||
+    /^(?:আপনি|তুমি)\s*(?:কীভাবে|কিভাবে)\s*(?:সাহায্য|সহায়তা)(?:\s|$)/i.test(msg);
 }
 
 function isWebsiteHelpQuestion(message) {
@@ -345,21 +338,7 @@ async function generateDeterministicFallback({ message, district, crop = null, f
       answer: language === "bn" ? "এই জেলার জন্য যাচাইকৃত তথ্য নেই। কুমিল্লা বা চট্টগ্রাম নির্বাচন করুন।" : "Verified data is available only for Cumilla and Chattogram. Select a supported district to continue.",
       sources: ["AgroIntelligence Supported District Registry"], dataDate: null, dataQuality: "district_unsupported", provenance: [],
       limitations: ["No district data was requested or used."], language, modelUsed: "deterministic-grounded-engine",
-    };
-  }
-  if (!validDistrict && !farmId && !isGeneralHelpOrGreeting(message)) {
-    const language = isBanglaMessage(message) ? "bn" : "en";
-    return {
-      answer: language === "bn"
-        ? "এই জেলার জন্য যাচাইকৃত তথ্য নেই। কুমিল্লা বা চট্টগ্রাম নির্বাচন করুন।"
-        : "Verified data is available only for Cumilla and Chattogram. Select a supported district to continue.",
-      sources: ["AgroIntelligence Supported District Registry"],
-      dataDate: null,
-      dataQuality: "district_unsupported",
-      provenance: [],
-      limitations: ["No district data was requested or used."],
-      language,
-      modelUsed: "deterministic-grounded-engine",
+      executedTools: [],
     };
   }
   const executedTools = [];
@@ -1460,12 +1439,20 @@ async function generateDeterministicFallback({ message, district, crop = null, f
 
     sources.push("AgroIntelligence assistant capability registry");
     dataDate = null;
-    dataQuality = "capability_help";
     provenance.push("AgroIntelligence assistant capability registry");
     language = isBanglaMessage(message) ? "bn" : "en";
-    answer = language === "bn"
-      ? "আমি আপনার নির্বাচিত খামারের সংরক্ষিত ফসল, কার্যক্রম ও জীবনচক্রের তথ্য, উপলভ্য NASA পর্যবেক্ষণ, আবহাওয়া এবং ফসল পঞ্জিকা নিয়ে সাহায্য করতে পারি। কোনো তথ্য না থাকলে তা স্পষ্ট করে জানাব। আপনি কোন বিষয়টি জানতে চান?"
-      : "I can help with your selected farm's saved crop, activities and lifecycle, available NASA observations, weather, and crop-calendar information. I will say when information is unavailable. What would you like to know?";
+    if (intent.category === "pest_disease" && !mentionedCrop) {
+      dataQuality = "incomplete_or_unavailable";
+      limitations.push("This service does not diagnose crop disease from a general text description.");
+      answer = language === "bn"
+        ? "ফসলের নাম ও পাতার বা গাছের লক্ষণ ছাড়া নির্ভরযোগ্য রোগ-পোকার পরামর্শ দিতে পারছি না। ফসলের নাম, কী লক্ষণ দেখা যাচ্ছে এবং কতটা জমিতে হয়েছে তা জানান; নিশ্চিত হওয়ার আগে কীটনাশক প্রয়োগ করবেন না।"
+        : "I could not prepare a reliable answer about pests or disease without the crop and visible symptoms. Share the crop, symptoms, and how much of the field is affected; do not apply a pesticide before confirming the problem.";
+    } else {
+      dataQuality = "capability_help";
+      answer = language === "bn"
+        ? "আমি আপনার নির্বাচিত খামারের সংরক্ষিত ফসল, কার্যক্রম ও জীবনচক্রের তথ্য, উপলভ্য NASA পর্যবেক্ষণ, আবহাওয়া এবং ফসল পঞ্জিকা নিয়ে সাহায্য করতে পারি। কোনো তথ্য না থাকলে তা স্পষ্ট করে জানাব। আপনি কোন বিষয়টি জানতে চান?"
+        : "I can help with your selected farm's saved crop, activities and lifecycle, available NASA observations, weather, and crop-calendar information. I will say when information is unavailable. What would you like to know?";
+    }
   }
 
   return {
@@ -1781,7 +1768,9 @@ export class AssistantChatService {
           conversationId: effectiveConversationId,
           meta: {
             model: fallbackResult.modelUsed,
-            toolsCalled: fallbackResult.executedTools.map((t) => t.toolName),
+            toolsCalled: Array.isArray(fallbackResult.executedTools)
+              ? fallbackResult.executedTools.map((tool) => tool.toolName)
+              : [],
           },
         };
       }
